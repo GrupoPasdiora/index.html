@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Damasceno Clinic &mdash; Contatos</title>
+<style>
+  :root {
+    --gold-light: #E8C97A;
+    --gold: #C9A961;
+    --gold-mid: #B8943F;
+    --gold-dark: #8B6F2F;
+    --gold-bronze: #6B5424;
+    --cream: #FBF6EA;
+    --cream-deep: #F5EBD3;
+    --bg: #FAF7EE;
+    --text: #2C2416;
+    --text-soft: #4A3F2A;
+    --muted: #8A7B5E;
+    --whatsapp: #25D366;
+    --whatsapp-dark: #1FA855;
+    --danger: #C9694A;
+    --danger-dark: #A85436;
+    --shadow: 0 2px 10px rgba(139, 111, 47, 0.10);
+    --shadow-hover: 0 6px 18px rgba(139, 111, 47, 0.18);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding: 20px 16px 60px;
+  }
+  .container { max-width: 920px; margin: 0 auto; }
+
+  header {
+    text-align: center;
+    padding: 36px 20px 30px;
+    margin-bottom: 24px;
+    background:
+      linear-gradient(135deg,
+        var(--gold-light) 0%,
+        var(--gold) 30%,
+        var(--gold-mid) 60%,
+        var(--gold-dark) 100%);
+    color: white;
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: "DC";
+    position: absolute;
+    right: -20px;
+    top: -30px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 180px;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.08);
+    line-height: 1;
+    pointer-events: none;
+    letter-spacing: -10px;
+  }
+  header h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 34px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    color: #FFF8E7;
+    text-shadow: 0 2px 4px rgba(107, 84, 36, 0.3);
+    position: relative;
+  }
+  header .tag {
+    font-size: 13px;
+    opacity: 0.92;
+    margin-top: 6px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 300;
+  }
+  header .count {
+    margin-top: 16px;
+    font-size: 13px;
+    opacity: 0.88;
+    font-weight: 400;
+  }
+
+  .panel {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--cream-deep);
+  }
+  .panel label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--gold-dark);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+  textarea {
+    width: 100%;
+    border: 1.5px solid var(--cream-deep);
+    border-radius: 8px;
+    padding: 12px;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--text);
+    resize: vertical;
+    min-height: 90px;
+    background: var(--cream);
+    transition: border-color 0.15s, background 0.15s;
+  }
+  textarea:focus { outline: none; border-color: var(--gold); background: white; }
+  .hint {
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--muted);
+    font-style: italic;
+  }
+  .hint strong { color: var(--gold-dark); font-style: normal; }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .stat {
+    background: white;
+    border-radius: 10px;
+    padding: 14px 10px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    border-top: 3px solid var(--gold);
+  }
+  .stat .num { font-size: 24px; font-weight: 700; color: var(--gold-dark); font-family: Georgia, serif; }
+  .stat .label { font-size: 10px; color: var(--muted); text-transform: uppercase; margin-top: 4px; letter-spacing: 1px; font-weight: 600; }
+  .stat.agendou { border-top-color: var(--gold); }
+  .stat.agendou .num { color: var(--gold-dark); }
+  .stat.nao { border-top-color: var(--gold-bronze); }
+  .stat.nao .num { color: var(--gold-bronze); }
+
+  .search-bar {
+    position: relative;
+    margin-bottom: 14px;
+  }
+  .search-bar input {
+    width: 100%;
+    padding: 13px 16px 13px 44px;
+    border: 1.5px solid var(--cream-deep);
+    border-radius: 10px;
+    font-size: 15px;
+    background: white;
+    color: var(--text);
+    box-shadow: var(--shadow);
+    font-family: inherit;
+  }
+  .search-bar input:focus { outline: none; border-color: var(--gold); }
+  .search-icon {
+    position: absolute; left: 16px; top: 50%; transform: translateY(-50%);
+    color: var(--gold-dark); font-size: 18px;
+  }
+
+  .filter-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+  .filter-tab {
+    padding: 8px 16px;
+    border-radius: 20px;
+    background: white;
+    border: 1.5px solid var(--cream-deep);
+    color: var(--text-soft);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-weight: 500;
+    font-family: inherit;
+  }
+  .filter-tab:hover { border-color: var(--gold); }
+  .filter-tab.active {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-mid) 100%);
+    color: white;
+    border-color: var(--gold-mid);
+  }
+
+  .card {
+    background: white;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--gold-light);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 14px;
+    align-items: center;
+    transition: box-shadow 0.15s, transform 0.1s;
+  }
+  .card:hover { box-shadow: var(--shadow-hover); transform: translateY(-1px); }
+  .card.agendou { border-left-color: var(--gold); background: linear-gradient(90deg, #FFFDF5 0%, white 60%); }
+  .card.nao { border-left-color: var(--gold-bronze); background: #FAF6EE; opacity: 0.6; }
+
+  .card-info { min-width: 0; }
+  .card-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 3px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: Georgia, serif;
+  }
+  .card-phone {
+    font-size: 13px;
+    color: var(--muted);
+    font-family: ui-monospace, "SF Mono", monospace;
+    letter-spacing: 0.3px;
+  }
+  .card-badge {
+    display: inline-block;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-left: 8px;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    vertical-align: middle;
+  }
+  .badge-agendou {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+    color: white;
+  }
+  .badge-nao {
+    background: var(--gold-bronze);
+    color: var(--gold-light);
+  }
+
+  .card-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .btn {
+    border: none;
+    border-radius: 8px;
+    padding: 9px 13px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.1s, box-shadow 0.15s, background 0.15s;
+    text-decoration: none;
+    white-space: nowrap;
+    font-family: inherit;
+  }
+  .btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: var(--shadow); }
+  .btn:active:not(:disabled) { transform: translateY(0); }
+  .btn-wa {
+    background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, var(--gold-dark) 100%);
+    color: white;
+    box-shadow: 0 2px 6px rgba(139, 111, 47, 0.25);
+    border: 1px solid var(--gold-mid);
+  }
+  .btn-wa:hover {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-mid) 50%, var(--gold-bronze) 100%);
+  }
+  .btn-ok {
+    background: white;
+    color: var(--gold-dark);
+    border: 1.5px solid var(--gold);
+  }
+  .btn-ok:hover {
+    background: var(--cream);
+    border-color: var(--gold-mid);
+  }
+  .btn-ok.active {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-mid) 50%, var(--gold-dark) 100%);
+    color: white;
+    border-color: var(--gold-dark);
+    box-shadow: 0 2px 6px rgba(139, 111, 47, 0.3);
+  }
+  .btn-no {
+    background: white;
+    color: var(--gold-bronze);
+    border: 1.5px solid var(--cream-deep);
+  }
+  .btn-no:hover {
+    background: var(--cream);
+    border-color: var(--gold-light);
+  }
+  .btn-no.active {
+    background: linear-gradient(135deg, var(--gold-bronze) 0%, #5A4520 100%);
+    color: var(--gold-light);
+    border-color: var(--gold-bronze);
+    box-shadow: 0 2px 6px rgba(107, 84, 36, 0.3);
+  }
+
+  .empty {
+    text-align: center;
+    padding: 70px 20px;
+    color: var(--muted);
+    background: white;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+  }
+  .empty h3 { font-size: 19px; margin-bottom: 8px; color: var(--gold-dark); font-family: Georgia, serif; font-weight: 400; }
+
+  .footer {
+    text-align: center;
+    margin-top: 30px;
+    padding: 20px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .footer strong { color: var(--gold-dark); font-family: Georgia, serif; letter-spacing: 1px; }
+  .footer button {
+    background: none;
+    border: none;
+    color: var(--danger-dark);
+    cursor: pointer;
+    text-decoration: underline;
+    font-family: inherit;
+    font-size: 12px;
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 12px 10px 60px; }
+    header { padding: 28px 16px 22px; }
+    header h1 { font-size: 26px; }
+    header::before { font-size: 130px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .card { grid-template-columns: 1fr; }
+    .card-actions { justify-content: flex-start; }
+    .btn { flex: 1; justify-content: center; padding: 10px 8px; min-width: 0; }
+    .card-name { white-space: normal; }
+  }
+</style>
+</head>
+<body>
+    <input type="password" id="pwInput" placeholder="Senha" autocomplete="off">
+    <button id="pwBtn">Entrar</button>
+    <div class="err" id="pwErr"></div>
+  </div>
+</div>
+<div class="container">
+
+  <header>
+    <h1>Damasceno Clinic</h1>
+    <div class="tag">Est&eacute;tica Avan&ccedil;ada &amp; P&oacute;s-operat&oacute;rio</div>
+    <div class="count">1.149 pacientes &middot; gerencie agendamentos pelo WhatsApp</div>
+  </header>
+
+  <div class="panel">
+    <label for="msgTpl">Mensagem do WhatsApp</label>
+    <textarea id="msgTpl" placeholder="Oi {nome}! Tudo bem? Vim te chamar para agendarmos sua proxima sessao na Damasceno Clinic..."></textarea>
+    <p class="hint">Use <strong>{nome}</strong> onde quiser que apareca o primeiro nome da cliente. A mensagem ja vai pronta ao clicar em WhatsApp.</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="num" id="stTotal">0</div><div class="label">Total</div></div>
+    <div class="stat agendou"><div class="num" id="stOk">0</div><div class="label">Agendou</div></div>
+    <div class="stat nao"><div class="num" id="stNo">0</div><div class="label">Nao agendou</div></div>
+    <div class="stat"><div class="num" id="stPend">0</div><div class="label">Pendente</div></div>
+  </div>
+
+  <div class="search-bar">
+    <span class="search-icon">&#128269;</span>
+    <input id="search" type="text" placeholder="Buscar por nome ou telefone..." autocomplete="off">
+  </div>
+
+  <div class="filter-tabs">
+    <button class="filter-tab active" data-filter="todos">Todos</button>
+    <button class="filter-tab" data-filter="pendente">Pendentes</button>
+    <button class="filter-tab" data-filter="agendou">Agendou</button>
+    <button class="filter-tab" data-filter="nao">Nao agendou</button>
+  </div>
+
+  <div id="lista"></div>
+
+  <div class="footer">
+    <strong>Damasceno Clinic</strong> &middot; Lista gerada das suas imagens<br>
+    Os status (Agendou / Nao agendou) ficam salvos no seu navegador. <button onclick="resetAll()">Limpar todos os status</button>
+  </div>
+
+</div>
+
+<script>
+const CONTATOS = [{"nome":"Adelina","fone":"(69) 98453-2655","wa":"5569984532655"},{"nome":"Adna","fone":"(65) 99814-8407","wa":"5565998148407"},{"nome":"Adna Quetilen","fone":"(69) 99610-8936","wa":"5569996108936"},{"nome":"Adriana","fone":"(69) 98100-6316","wa":"5569981006316"},{"nome":"Adriana","fone":"(69) 99991-0442","wa":"5569999910442"},{"nome":"Adriana Clit","fone":"9952-0056","wa":"99520056"},{"nome":"Adriana Coimbra Clt SP oa gicionar","fone":"(69) 99385-3141","wa":"5569993853141"},{"nome":"Adriana Das Clit","fone":"(69) 99239-2281","wa":"5569992392281"},{"nome":"Adriana Gazin Insta","fone":"(69) 99201-2148","wa":"5569992012148"},{"nome":"Adriana Monteiro Isnta","fone":"(69) 99986-9707","wa":"5569999869707"},{"nome":"Adriana Sebrae","fone":"(69) 99970-6963","wa":"5569999706963"},{"nome":"Adriane Alves","fone":"(69) 99240-1878","wa":"5569992401878"},{"nome":"Adriele Fimca","fone":"(69) 99961-1602","wa":"5569999611602"},{"nome":"Adriely Tiely","fone":"(69) 99380-6507","wa":"5569993806507"},{"nome":"Adylla Coimbra","fone":"(69) 99201-7379","wa":"5569992017379"},{"nome":"Adylla Coimbra","fone":"(69) 99258-4356","wa":"5569992584356"},{"nome":"Agatha Morgana Muller","fone":"(69) 99208-2108","wa":"5569992082108"},{"nome":"Aglene","fone":"(69) 99936-1864","wa":"5569999361864"},{"nome":"Aguyllera Clit Insta","fone":"(69) 98413-8874","wa":"5569984138874"},{"nome":"Alaide","fone":"(84) 99613-1180","wa":"5584996131180"},{"nome":"Alana","fone":"(69) 99966-7783","wa":"5569999667783"},{"nome":"Alana Souza Clt Insta","fone":"(69) 99904-2604","wa":"5569999042604"},{"nome":"alana W Clit Insta","fone":"(69) 99387-6899","wa":"5569993876899"},{"nome":"Albertina Sl","fone":"(69) 99273-4469","wa":"5569992734469"},{"nome":"Aldeniza Veras","fone":"(69) 99326-3619","wa":"5569993263619"},{"nome":"Alectomia","fone":"(69) 98130-8080","wa":"5569981308080"},{"nome":"Alessandra Freitas Clt I","fone":"(69) 99351-9334","wa":"5569993519334"},{"nome":"Alessandra Rocha Clit Is","fone":"9994-5972","wa":"99945972"},{"nome":"Alessandra Tia","fone":"(69) 99235-1498","wa":"5569992351498"},{"nome":"Alessandra Val","fone":"(69) 99369-9580","wa":"5569993699580"},{"nome":"Alessandra Val","fone":"(69) 9391-0358","wa":"556993910358"},{"nome":"Alessandraa","fone":"(69) 99262-8214","wa":"5569992628214"},{"nome":"Alexandra","fone":"(69) 98464-4285","wa":"5569984644285"},{"nome":"Alexandra Clit Drenage","fone":"(69) 99215-0331","wa":"5569992150331"},{"nome":"Alexandra Clt Inf.cosmo","fone":"(69) 99965-3171","wa":"5569999653171"},{"nome":"Alice","fone":"(69) 99933-0403","wa":"5569999330403"},{"nome":"Alice Camarim","fone":"(69) 9220-4273","wa":"556992204273"},{"nome":"Alice Guiler","fone":"(69) 99200-1899","wa":"5569992001899"},{"nome":"Alice Minosso","fone":"(69) 99985-1416","wa":"5569999851416"},{"nome":"Alice Teles","fone":"99933-0403","wa":"999330403"},{"nome":"Alice Teles","fone":"(41) 98533-0403","wa":"5541985330403"},{"nome":"Aline Beatriz","fone":"99388-7078","wa":"993887078"},{"nome":"Aline Brizon","fone":"(69) 99247-9522","wa":"5569992479522"},{"nome":"Aline Bronze Bronzeam","fone":"(69) 99290-7169","wa":"5569992907169"},{"nome":"Aline Clt","fone":"(69) 99976-8692","wa":"5569999768692"},{"nome":"Aline Cunhada","fone":"(69) 99284-2281","wa":"5569992842281"},{"nome":"Aline Daros","fone":"(69) 99911-9048","wa":"5569999119048"},{"nome":"Aline Dr Glauber Gahyva","fone":"(69) 99934-0590","wa":"5569999340590"},{"nome":"Aline Escrit","fone":"(69) 99229-4989","wa":"5569992294989"},{"nome":"Aline Fimca","fone":"(69) 99293-9157","wa":"5569992939157"},{"nome":"Aline Luana","fone":"(69) 99352-1772","wa":"5569993521772"},{"nome":"Aline Nascimento","fone":"(69) 99286-9564","wa":"5569992869564"},{"nome":"Aline Nova","fone":"(69) 9372-1515","wa":"556993721515"},{"nome":"Aline Novo","fone":"(69) 99376-2782","wa":"5569993762782"},{"nome":"Aline Prada Cit Camarim","fone":"(69) 99301-0262","wa":"5569993010262"},{"nome":"Aline Prima","fone":"(69) 9294-5602","wa":"556992945602"},{"nome":"Allinne Neiva","fone":"(69) 99994-9997","wa":"5569999949997"},{"nome":"Almeida E Neto","fone":"(69) 3441-7054","wa":"556934417054"},{"nome":"Almira","fone":"(69) 99334-3460","wa":"5569993343460"},{"nome":"Alopecia","fone":"(69) 99281-6527","wa":"5569992816527"},{"nome":"Amanda","fone":"(85) 99661-2967","wa":"5585996612967"},{"nome":"Amanda","fone":"(69) 99319-5788","wa":"5569993195788"},{"nome":"Amanda Carola Clt","fone":"(69) 99362-0706","wa":"5569993620706"},{"nome":"Amanda Christine Clit Fil","fone":"(69) 99383-4323","wa":"5569993834323"},{"nome":"Amanda Churrasquinho","fone":"(69) 99252-1457","wa":"5569992521457"},{"nome":"Amanda Clit","fone":"99371-0209","wa":"993710209"},{"nome":"Amanda Coelho Insta","fone":"(69) 99284-3896","wa":"5569992843896"},{"nome":"Amanda Dani","fone":"(69) 99227-5610","wa":"5569992275610"},{"nome":"Amanda Filha Ro Valadao","fone":"(69) 98407-4814","wa":"5569984074814"},{"nome":"Amanda Makeup","fone":"(69) 99278-2593","wa":"5569992782593"},{"nome":"Amanda Marques Clt Is","fone":"(69) 99204-9926","wa":"5569992049926"},{"nome":"Amanda Martins Isnta","fone":"(69) 99228-2917","wa":"5569992282917"},{"nome":"Amanda Striort","fone":"(69) 99248-7190","wa":"5569992487190"},{"nome":"Amanda vy","fone":"(69) 99399-8730","wa":"5569993998730"},{"nome":"Amazénia Tintas","fone":"(69) 98428-0005","wa":"5569984280005"},{"nome":"AmigaDa Leila","fone":"(69) 99209-4821","wa":"5569992094821"},{"nome":"Ana Aguiar","fone":"(69) 99602-5914","wa":"5569996025914"},{"nome":"Ana Ana Julia gravida","fone":"(69) 99239-5691","wa":"5569992395691"},{"nome":"Ana Beatriz Clit Inta","fone":"(69) 99273-1226","wa":"5569992731226"},{"nome":"Ana BERNARDES","fone":"(69) 99338-5323","wa":"5569993385323"},{"nome":"Ana Carolina","fone":"(69) 98424-8331","wa":"5569984248331"},{"nome":"Ana Carolina Da Silva S","fone":"(69) 99364-8499","wa":"5569993648499"},{"nome":"Ana Caroline","fone":"9364-5046","wa":"93645046"},{"nome":"Ana Caroline Insta $¢","fone":"(65) 99211-6727","wa":"5565992116727"},{"nome":"Ana Caroline Patriota Q y4icionar","fone":"(69) 99394-6693","wa":"5569993946693"},{"nome":"Ana Claudia","fone":"(69) 99262-3070","wa":"5569992623070"},{"nome":"Ana Clit","fone":"(69) 99336-8896","wa":"5569993368896"},{"nome":"Ana Clit Isnta","fone":"(69) 99373-1661","wa":"5569993731661"},{"nome":"Ana Clt","fone":"(69) 99347-6994","wa":"5569993476994"},{"nome":"Ana CLT","fone":"(69) 99280-7431","wa":"5569992807431"},{"nome":"Ana Cristine Isnta","fone":"(69) 99286-9769","wa":"5569992869769"},{"nome":"Ana Gabriely Ferreira d","fone":"(69) 99366-2635","wa":"5569993662635"},{"nome":"Ana Gazin","fone":"(69) 98453-1662","wa":"5569984531662"},{"nome":"Ana Gessada","fone":"(69) 99261-3835","wa":"5569992613835"},{"nome":"Ana Insta","fone":"(69) 99297-7546","wa":"5569992977546"},{"nome":"Ana instacc","fone":"(69) 98123-3675","wa":"5569981233675"},{"nome":"Ana Irma","fone":"(69) 99380-5314","wa":"5569993805314"},{"nome":"Ana Julia","fone":"(69) 9210-7537","wa":"556992107537"},{"nome":"Ana Karolina Clit Insta","fone":"(69) 99306-5328","wa":"5569993065328"},{"nome":"Ana Kassia","fone":"(69) 99241-3599","wa":"5569992413599"},{"nome":"Ana LOLITA","fone":"(69) 99989-5498","wa":"5569999895498"},{"nome":"Ana Onibus","fone":"(69) 99273-7456","wa":"5569992737456"},{"nome":"Ana Paraguacu","fone":"(69) 99327-9776","wa":"5569993279776"},{"nome":"Ana PAULA","fone":"(69) 99326-5682","wa":"5569993265682"},{"nome":"Ana Paula Brito Clt Inst","fone":"(69) 99234-7183","wa":"5569992347183"},{"nome":"Ana Paula Camarim","fone":"(69) 99204-0880","wa":"5569992040880"},{"nome":"Ana Paula Insta Thayza","fone":"(69) 99293-6053","wa":"5569992936053"},{"nome":"Ana Vasconcelos","fone":"(69) 99325-3208","wa":"5569993253208"},{"nome":"Ana Vitoria Cit Insta","fone":"(69) 99344-5242","wa":"5569993445242"},{"nome":"anailda silva campos Cl","fone":"(69) 98482-9735","wa":"5569984829735"},{"nome":"Anaisa","fone":"(69) 98116-3999","wa":"5569981163999"},{"nome":"Ananda Treici","fone":"(69) 99281-1698","wa":"5569992811698"},{"nome":"Anatomia","fone":"(11) 94310-2032","wa":"5511943102032"},{"nome":"Andina PVH","fone":"(69) 99223-0632","wa":"5569992230632"},{"nome":"Andreia","fone":"(69) 99284-9905","wa":"5569992849905"},{"nome":"Andreia Aparelho","fone":"(69) 99965-4014","wa":"5569999654014"},{"nome":"Andreia Bolo","fone":"(69) 99278-7461","wa":"5569992787461"},{"nome":"Andreia Camarim","fone":"(69) 99215-2882","wa":"5569992152882"},{"nome":"Andreia Cit @","fone":"(69) 99255-2616","wa":"5569992552616"},{"nome":"Andreia lavian","fone":"(69) 99329-2914","wa":"5569993292914"},{"nome":"Andreia Muniz 44","fone":"(69) 99211-1331","wa":"5569992111331"},{"nome":"Andreia Tieli","fone":"(69) 99243-0370","wa":"5569992430370"},{"nome":"Andreina Nauele Clit Insta","fone":"(69) 99978-9612","wa":"5569999789612"},{"nome":"Andressa","fone":"(69) 99605-0452","wa":"5569996050452"},{"nome":"Andressa Adclin","fone":"(69) 99346-6869","wa":"5569993466869"},{"nome":"Andressa Cavalcanti","fone":"(69) 99263-9660","wa":"5569992639660"},{"nome":"Andressa D. Sobrancelh","fone":"(69) 99375-6120","wa":"5569993756120"},{"nome":"Andressa Felix Felix","fone":"(69) 99268-1688","wa":"5569992681688"},{"nome":"Andressa Pereira Insta","fone":"(69) 99354-0063","wa":"5569993540063"},{"nome":"Andressa silva Clit","fone":"(69) 99332-6160","wa":"5569993326160"},{"nome":"Andreza Barbosa Tieli","fone":"(69) 98432-1128","wa":"5569984321128"},{"nome":"Andreza Machado Bolo","fone":"(69) 99388-0883","wa":"5569993880883"},{"nome":"Andreza Sotero Striort","fone":"(69) 99245-8198","wa":"5569992458198"},{"nome":"Andriele Indicacao Fer","fone":"(69) 99955-8029","wa":"5569999558029"},{"nome":"Andriele Insta","fone":"(69) 99949-9446","wa":"5569999499446"},{"nome":"Andréia Agio Clit Insta","fone":"(69) 99258-6426","wa":"5569992586426"},{"nome":"Angela","fone":"(69) 99345-6989","wa":"5569993456989"},{"nome":"Angela Cavalcante @","fone":"(69) 99329-6366","wa":"5569993296366"},{"nome":"Angela Cit oO","fone":"(69) 99261-2812","wa":"5569992612812"},{"nome":"Angela Clit Sinal","fone":"(69) 99205-4261","wa":"5569992054261"},{"nome":"Angelica","fone":"(47) 98924-3881","wa":"5547989243881"},{"nome":"Angelica Alves","fone":"(69) 99327-2878","wa":"5569993272878"},{"nome":"Angelica Alves","fone":"(69) 98122-0898","wa":"5569981220898"},{"nome":"Angelica Camarim","fone":"(69) 99297-1930","wa":"5569992971930"},{"nome":"Anjospaiva Moveis Plan","fone":"(69) 99382-0792","wa":"5569993820792"},{"nome":"Anna","fone":"(21) 98743-5747","wa":"5521987435747"},{"nome":"Anna Elisa","fone":"(69) 99929-5942","wa":"5569999295942"},{"nome":"Anna Sofia WW","fone":"(69) 99219-2926","wa":"5569992192926"},{"nome":"Antonia Chrrasquinho","fone":"98120-9091","wa":"981209091"},{"nome":"Antonia Do Milho","fone":"(69) 99390-1115","wa":"5569993901115"},{"nome":"Antonia Fimca","fone":"(69) 98448-8439","wa":"5569984488439"},{"nome":"Arca Animais","fone":"(69) 99265-0328","wa":"5569992650328"},{"nome":"Ariane dias moura Clit","fone":"(69) 98153-6760","wa":"5569981536760"},{"nome":"Ariane Lopes Insta","fone":"(69) 99201-8435","wa":"5569992018435"},{"nome":"Ariele Jovem","fone":"(69) 99270-0989","wa":"5569992700989"},{"nome":"Arita Alves","fone":"(69) 99234-8770","wa":"5569992348770"},{"nome":"Artemisia","fone":"(69) 99392-6067","wa":"5569993926067"},{"nome":"Asessoria Stefani","fone":"(69) 99285-0251","wa":"5569992850251"},{"nome":"Assisténcia Notebook","fone":"(69) 9361-1485","wa":"556993611485"},{"nome":"Assisténcia Técnica Rad","fone":"(47) 99686-1212","wa":"5547996861212"},{"nome":"Auricelia Aleixo calhas","fone":"(69) 99384-0077","wa":"5569993840077"},{"nome":"Auricelia prot. de dor","fone":"(69) 99289-5779","wa":"5569992895779"},{"nome":"Auxiliadora Insta","fone":"(69) 99227-3423","wa":"5569992273423"},{"nome":"Barbara","fone":"(69) 99314-0309","wa":"5569993140309"},{"nome":"Barbara","fone":"(69) 99233-1922","wa":"5569992331922"},{"nome":"Barbara Beatriz","fone":"(69) 99916-1621","wa":"5569999161621"},{"nome":"Barbara Cilios","fone":"(69) 99329-4393","wa":"5569993294393"},{"nome":"Barbara Clit","fone":"(69) 9348-1601","wa":"556993481601"},{"nome":"Barbara Cristina Pos","fone":"(69) 99292-9003","wa":"5569992929003"},{"nome":"Barbara E Miriam","fone":"(69) 99376-2104","wa":"5569993762104"},{"nome":"Barbara Saldanha","fone":"(69) 99317-0452","wa":"5569993170452"},{"nome":"Barbara S|","fone":"(69) 99230-7037","wa":"5569992307037"},{"nome":"barbosa","fone":"(69) 99600-1301","wa":"5569996001301"},{"nome":"Barbosa Centro","fone":"(69) 4009-8850","wa":"556940098850"},{"nome":"Barriga Verde Falcao","fone":"(69) 98410-6891","wa":"5569984106891"},{"nome":"Beatriz","fone":"(69) 99286-9197","wa":"5569992869197"},{"nome":"Beatriz Instagram","fone":"(69) 99225-4284","wa":"5569992254284"},{"nome":"Bela Clit Insta","fone":"(69) 98477-0012","wa":"5569984770012"},{"nome":"Bela Eloa","fone":"(69) 98133-0031","wa":"5569981330031"},{"nome":"Bela Mix","fone":"(69) 99203-7478","wa":"5569992037478"},{"nome":"Belizia Vieira","fone":"(69) 98140-1758","wa":"5569981401758"},{"nome":"Benedita A","fone":"(69) 99272-1071","wa":"5569992721071"},{"nome":"Bia Duarte","fone":"(69) 98447-3964","wa":"5569984473964"},{"nome":"Bia Estrias","fone":"(69) 99996-6865","wa":"5569999966865"},{"nome":"Blenda Clit","fone":"9995-5583","wa":"99955583"},{"nome":"Bolacha","fone":"(69) 99254-6355","wa":"5569992546355"},{"nome":"Branka Insta","fone":"98410-5875","wa":"984105875"},{"nome":"Brenda Clt Sei","fone":"(69) 99261-7031","wa":"5569992617031"},{"nome":"Brenda Heloa","fone":"(69) 99290-7472","wa":"5569992907472"},{"nome":"Brenda Matos","fone":"(69) 99236-8277","wa":"5569992368277"},{"nome":"Brenda Prof","fone":"(69) 98162-0203","wa":"5569981620203"},{"nome":"Brenda SUEDLEI Camarim","fone":"(69) 99271-7104","wa":"5569992717104"},{"nome":"Brenna Yanni Clit P","fone":"(69) 9917-4208","wa":"556999174208"},{"nome":"Brisa Psiquiatra","fone":"(69) 98111-6162","wa":"5569981116162"},{"nome":"Bruna","fone":"(69) 99312-7008","wa":"5569993127008"},{"nome":"Bruna","fone":"(69) 99245-6436","wa":"5569992456436"},{"nome":"Bruna Caroline Paciente","fone":"(69) 99330-9669","wa":"5569993309669"},{"nome":"Bruna Clit Isnta","fone":"(69) 99925-4111","wa":"5569999254111"},{"nome":"Bruna domingos","fone":"(69) 99267-3165","wa":"5569992673165"},{"nome":"Bruna Foto","fone":"99602-2932","wa":"996022932"},{"nome":"Bruna Fotografa","fone":"(69) 99216-4192","wa":"5569992164192"},{"nome":"Bruna Lima Clt Insta","fone":"(69) 99361-3316","wa":"5569993613316"},{"nome":"Bruna Manicure","fone":"(69) 99369-5686","wa":"5569993695686"},{"nome":"Bruna Melo","fone":"(69) 99987-6005","wa":"5569999876005"},{"nome":"Bruna Morais Clt","fone":"(69) 99606-2932","wa":"5569996062932"},{"nome":"BRUNA Shernock","fone":"(69) 99323-3087","wa":"5569993233087"},{"nome":"Bruna Sousa","fone":"(69) 99381-6358","wa":"5569993816358"},{"nome":"Cabeleireira Lucinha","fone":"(69) 9218-6681","wa":"556992186681"},{"nome":"Cada Placas","fone":"98485-3094","wa":"984853094"},{"nome":"Caixa","fone":"(41) 2102-6341","wa":"554121026341"},{"nome":"Camila","fone":"(69) 9268-6068","wa":"556992686068"},{"nome":"Camila","fone":"(69) 99251-4744","wa":"5569992514744"},{"nome":"Camila","fone":"(69) 99270-4664","wa":"5569992704664"},{"nome":"Camila Clit","fone":"(69) 99233-9270","wa":"5569992339270"},{"nome":"Camila Clt","fone":"(69) 99292-6384","wa":"5569992926384"},{"nome":"Camila Cristina Clit Isnta","fone":"(69) 99264-5447","wa":"5569992645447"},{"nome":"Camila Generoso","fone":"(69) 99383-5818","wa":"5569993835818"},{"nome":"Camila Irma Jessica","fone":"(69) 99370-3748","wa":"5569993703748"},{"nome":"Camila Isnta","fone":"(69) 99384-6362","wa":"5569993846362"},{"nome":"Camila Luma","fone":"(69) 99269-6818","wa":"5569992696818"},{"nome":"Camila Otica","fone":"(69) 99365-3059","wa":"5569993653059"},{"nome":"Camila Prof","fone":"(69) 8133-3422","wa":"556981333422"},{"nome":"Camila Smille Trindade","fone":"(69) 99953-4386","wa":"5569999534386"},{"nome":"Camila Teixeira Isnta","fone":"(69) 99976-0844","wa":"5569999760844"},{"nome":"Camilla Alencar Camarim","fone":"(69) 99211-8649","wa":"5569992118649"},{"nome":"Capixaba","fone":"(69) 99381-2231","wa":"5569993812231"},{"nome":"Careca","fone":"99974-7552","wa":"999747552"},{"nome":"Caren Clit","fone":"99294-1198","wa":"992941198"},{"nome":"Carina Camarim","fone":"(69) 99285-9406","wa":"5569992859406"},{"nome":"Carina Camarim","fone":"(90) 9285-9406","wa":"559092859406"},{"nome":"Carina Clit","fone":"(69) 99357-5307","wa":"5569993575307"},{"nome":"Carina Clt","fone":"(69) 99369-9968","wa":"5569993699968"},{"nome":"Carina Cris Clit Isnta","fone":"(69) 99262-8824","wa":"5569992628824"},{"nome":"Carina Fibra","fone":"(69) 99394-4834","wa":"5569993944834"},{"nome":"Carla Alencar","fone":"(69) 98409-7497","wa":"5569984097497"},{"nome":"Carla Leal","fone":"(69) 99389-0240","wa":"5569993890240"},{"nome":"Carla Psicologa","fone":"(69) 99299-4024","wa":"5569992994024"},{"nome":"Carla Rezende","fone":"(69) 99341-7117","wa":"5569993417117"},{"nome":"Carla Rubia Insta","fone":"(69) 99358-0514","wa":"5569993580514"},{"nome":"Carlosa","fone":"(69) 99238-4985","wa":"5569992384985"},{"nome":"Carol","fone":"(69) 9975-3182","wa":"556999753182"},{"nome":"Carol","fone":"(69) 9381-7714","wa":"556993817714"},{"nome":"Carol Cit","fone":"(69) 99392-4646","wa":"5569993924646"},{"nome":"Carol Corretora","fone":"(69) 98149-9390","wa":"5569981499390"},{"nome":"Carol Lolita","fone":"(69) 99352-0892","wa":"5569993520892"},{"nome":"Carol Martins Clt Insta","fone":"(69) 99364-7004","wa":"5569993647004"},{"nome":"Carol Martins Operatorio","fone":"(69) 99247-9664","wa":"5569992479664"},{"nome":"Carol Val","fone":"(61) 99626-5445","wa":"5561996265445"},{"nome":"Caroline Almeida Clit Insta","fone":"(69) 99202-5459","wa":"5569992025459"},{"nome":"Caroline Insta","fone":"(69) 99277-5353","wa":"5569992775353"},{"nome":"Caroline Resem","fone":"(69) 99208-8909","wa":"5569992088909"},{"nome":"Carolzinhsa","fone":"(69) 99382-7387","wa":"5569993827387"},{"nome":"Cassia Dantas ‘cj","fone":"(69) 98105-5214","wa":"5569981055214"},{"nome":"Catarina Cristina","fone":"(69) 99969-9998","wa":"5569999699998"},{"nome":"Ceara","fone":"(69) 99276-1772","wa":"5569992761772"},{"nome":"Cecilia","fone":"(69) 99255-0307","wa":"5569992550307"},{"nome":"Cecilia Nascimento","fone":"(69) 9205-5636","wa":"556992055636"},{"nome":"Celina","fone":"(69) 99208-3290","wa":"5569992083290"},{"nome":"Chamada Perdida","fone":"(69) 99307-4414","wa":"5569993074414"},{"nome":"Churrascaria Gaucho","fone":"(69) 99262-7258","wa":"5569992627258"},{"nome":"Cida","fone":"(69) 99251-9296","wa":"5569992519296"},{"nome":"Cintia","fone":"(69) 99377-2756","wa":"5569993772756"},{"nome":"Cintia Martins Pmma","fone":"(69) 99385-7278","wa":"5569993857278"},{"nome":"Cintia Prof","fone":"(69) 99288-5108","wa":"5569992885108"},{"nome":"Cintia Professora","fone":"(69) 9272-2357","wa":"556992722357"},{"nome":"Cintia Rodrigues Menez","fone":"(69) 99256-8453","wa":"5569992568453"},{"nome":"Cintia Santos Insta","fone":"(69) 99296-0062","wa":"5569992960062"},{"nome":"Cintia Santos Insta","fone":"(69) 9366-0786","wa":"556993660786"},{"nome":"Cintia Souza Clit Insta","fone":"(69) 99254-9372","wa":"5569992549372"},{"nome":"Clarinha","fone":"(69) 9986-8813","wa":"556999868813"},{"nome":"Claudia Belem","fone":"(69) 99907-2269","wa":"5569999072269"},{"nome":"Claudia Cit Pos Cirugico — agicjonar","fone":"(69) 99232-8490","wa":"5569992328490"},{"nome":"Claudia Relaxante","fone":"(69) 99266-4178","wa":"5569992664178"},{"nome":"Claufia Hinode","fone":"(69) 99239-5014","wa":"5569992395014"},{"nome":"Clediuce","fone":"(69) 99935-3453","wa":"5569999353453"},{"nome":"Cleia","fone":"(69) 99300-3351","wa":"5569993003351"},{"nome":"Cleia Amiga","fone":"(69) 9263-5951","wa":"556992635951"},{"nome":"Cleide","fone":"(69) 9272-4985","wa":"556992724985"},{"nome":"Cleide Bronze","fone":"(69) 98126-0658","wa":"5569981260658"},{"nome":"Cleide Lolita","fone":"(69) 99391-4157","wa":"5569993914157"},{"nome":"Clicia Maria Clit Insta","fone":"(69) 99391-6333","wa":"5569993916333"},{"nome":"Clinica Envolver","fone":"(69) 99291-3687","wa":"5569992913687"},{"nome":"clinica Saude","fone":"(69) 3214-8427","wa":"556932148427"},{"nome":"Cltinstaa","fone":"(69) 99310-0300","wa":"5569993100300"},{"nome":"Cobranca Gazin","fone":"(69) 98458-5109","wa":"5569984585109"},{"nome":"Cobranga 2","fone":"(69) 97991-3980","wa":"5569979913980"},{"nome":"Crefisa","fone":"(69) 99216-3475","wa":"5569992163475"},{"nome":"Cristiane","fone":"(69) 9323-4678","wa":"556993234678"},{"nome":"Cristiane","fone":"(69) 9270-2058","wa":"556992702058"},{"nome":"Cristiane Clt","fone":"(69) 99243-8005","wa":"5569992438005"},{"nome":"Cristina","fone":"(69) 99309-3928","wa":"5569993093928"},{"nome":"Cristina Bandeira","fone":"(69) 99214-5115","wa":"5569992145115"},{"nome":"Cunhada","fone":"(69) 99325-7056","wa":"5569993257056"},{"nome":"Célia Costa Clit Insta","fone":"(69) 99259-9095","wa":"5569992599095"},{"nome":"D.nalva","fone":"(69) 99237-2110","wa":"5569992372110"},{"nome":"Daiana &","fone":"(68) 99231-0220","wa":"5568992310220"},{"nome":"Daiane","fone":"(69) 99228-6930","wa":"5569992286930"},{"nome":"Daiane","fone":"9382-5582","wa":"93825582"},{"nome":"Daiane Ac","fone":"(69) 9336-0667","wa":"556993360667"},{"nome":"Daiane Aguinaldp","fone":"(69) 99222-2578","wa":"5569992222578"},{"nome":"Daiane Araujo Fisio Boli","fone":"(84) 99990-0619","wa":"5584999900619"},{"nome":"Daiane Caroline","fone":"(69) 99293-3113","wa":"5569992933113"},{"nome":"daiane Clt Insta","fone":"(69) 98122-8188","wa":"5569981228188"},{"nome":"Daiane Dentista","fone":"(69) 98114-0755","wa":"5569981140755"},{"nome":"Daiane Holistico","fone":"(69) 99310-9803","wa":"5569993109803"},{"nome":"Daiane Lopes Camarim","fone":"(69) 98126-2675","wa":"5569981262675"},{"nome":"Daiane Morena","fone":"(69) 8114-0023","wa":"556981140023"},{"nome":"Daiane Rufino","fone":"(69) 99300-4040","wa":"5569993004040"},{"nome":"Daiane Santos Inta","fone":"(69) 99979-1988","wa":"5569999791988"},{"nome":"Daiane SI","fone":"(69) 99251-6745","wa":"5569992516745"},{"nome":"Dalva","fone":"(69) 99212-1914","wa":"5569992121914"},{"nome":"Damiana Lolita","fone":"(69) 99969-0132","wa":"5569999690132"},{"nome":"Dandara Carvalho","fone":"(91) 99176-2211","wa":"5591991762211"},{"nome":"Daniela","fone":"(69) 99292-2842","wa":"5569992922842"},{"nome":"Daniela Enferme","fone":"(69) 99285-6681","wa":"5569992856681"},{"nome":"Daniela Ferreira Santana","fone":"(69) 99312-7857","wa":"5569993127857"},{"nome":"Daniela Nascimento","fone":"(69) 99365-9568","wa":"5569993659568"},{"nome":"Daniela Pos Operatorio","fone":"(69) 99214-2845","wa":"5569992142845"},{"nome":"Daniele Maia","fone":"(69) 99233-0273","wa":"5569992330273"},{"nome":"Daniele Noronha","fone":"(69) 99382-8289","wa":"5569993828289"},{"nome":"Daniella Camarim","fone":"(69) 99295-2842","wa":"5569992952842"},{"nome":"Daniella Galvao|Conceit","fone":"(69) 99384-6371","wa":"5569993846371"},{"nome":"Dara Sl","fone":"(69) 99305-3908","wa":"5569993053908"},{"nome":"Dayane Acd","fone":"(69) 99299-3603","wa":"5569992993603"},{"nome":"Dayane Gums","fone":"(69) 99300-7878","wa":"5569993007878"},{"nome":"De Paula Aleatorio","fone":"(69) 99280-6841","wa":"5569992806841"},{"nome":"Debora Clit Camarim","fone":"(69) 99322-6327","wa":"5569993226327"},{"nome":"Debora Clt Pele","fone":"(69) 98159-0023","wa":"5569981590023"},{"nome":"Debora Fisio","fone":"(69) 99274-0242","wa":"5569992740242"},{"nome":"Debora Horne Clit Insta","fone":"(69) 99976-0052","wa":"5569999760052"},{"nome":"Debora Manicure","fone":"(69) 98454-3452","wa":"5569984543452"},{"nome":"Debora Prima","fone":"(69) 99398-3873","wa":"5569993983873"},{"nome":"Debora Targino Clt Isnta","fone":"(69) 98163-3812","wa":"5569981633812"},{"nome":"Defensoria","fone":"(69) 98170-0469","wa":"5569981700469"},{"nome":"Defensoria 2","fone":"(69) 99970-6341","wa":"5569999706341"},{"nome":"Deise Silva","fone":"(69) 99612-3317","wa":"5569996123317"},{"nome":"Delzinha","fone":"(69) 99280-0931","wa":"5569992800931"},{"nome":"Denise","fone":"(69) 99603-0177","wa":"5569996030177"},{"nome":"Denise Clit","fone":"(69) 99300-7770","wa":"5569993007770"},{"nome":"Denise Indicacao Vanessa","fone":"(69) 99306-3216","wa":"5569993063216"},{"nome":"Denise Oliveira ALERO","fone":"(69) 99936-8811","wa":"5569999368811"},{"nome":"Desntista","fone":"(69) 99221-9125","wa":"5569992219125"},{"nome":"Deyne Audre Cit Insta","fone":"(69) 99243-1174","wa":"5569992431174"},{"nome":"Dhyenifer Caroline dias","fone":"(69) 99307-7846","wa":"5569993077846"},{"nome":"Diana Pele","fone":"(69) 99237-8200","wa":"5569992378200"},{"nome":"Dierla Lima Clit Pele","fone":"(69) 99225-5320","wa":"5569992255320"},{"nome":"Dismonza Tintas Papel","fone":"(69) 99998-4025","wa":"5569999984025"},{"nome":"dona Ana Clit Insta Idosa","fone":"(69) 99937-9525","wa":"5569999379525"},{"nome":"Dona Cecilia","fone":"(69) 99603-0935","wa":"5569996030935"},{"nome":"Dona Celia","fone":"(69) 99264-0095","wa":"5569992640095"},{"nome":"Dona Cit","fone":"(69) 99257-6171","wa":"5569992576171"},{"nome":"Dona Iraci","fone":"99290-3664","wa":"992903664"},{"nome":"Dona Izabel","fone":"(69) 98424-6303","wa":"5569984246303"},{"nome":"Dona Joana","fone":"(69) 99216-5593","wa":"5569992165593"},{"nome":"Dona Julia","fone":"(69) 9989-8417","wa":"556999898417"},{"nome":"Dona Julia","fone":"(69) 9374-5695","wa":"556993745695"},{"nome":"Dona Lilia","fone":"(69) 8434-6361","wa":"556984346361"},{"nome":"Dona Liliaa","fone":"(69) 98404-0723","wa":"5569984040723"},{"nome":"Dona Lucia","fone":"(69) 99243-4933","wa":"5569992434933"},{"nome":"Dona Lucia","fone":"(69) 99216-8167","wa":"5569992168167"},{"nome":"Dona Nalva","fone":"(69) 99225-0774","wa":"5569992250774"},{"nome":"Dora","fone":"(69) 99977-7030","wa":"5569999777030"},{"nome":"Dr Maia","fone":"(69) 99996-2336","wa":"5569999962336"},{"nome":"Drika Clit Olx","fone":"(69) 99244-4077","wa":"5569992444077"},{"nome":"Duda","fone":"(69) 99220-5811","wa":"5569992205811"},{"nome":"Débora Lopes Clit Insta","fone":"(69) 99210-6031","wa":"5569992106031"},{"nome":"Edicleia Clit","fone":"9952-4525","wa":"99524525"},{"nome":"Edileuza Oliveira Lima","fone":"(69) 99287-8694","wa":"5569992878694"},{"nome":"Edilsa Santos Insta","fone":"(69) 99229-4801","wa":"5569992294801"},{"nome":"Edinete Bb","fone":"(69) 99320-6486","wa":"5569993206486"},{"nome":"Edna","fone":"(69) 99234-6071","wa":"5569992346071"},{"nome":"Edna Enzima","fone":"(69) 98165-4934","wa":"5569981654934"},{"nome":"Edna Maia Sinal","fone":"(69) 99212-5008","wa":"5569992125008"},{"nome":"Eduarda Clit Insta","fone":"(69) 99341-7191","wa":"5569993417191"},{"nome":"Eduarda Clt Isnta","fone":"(69) 99216-7106","wa":"5569992167106"},{"nome":"Eduarda Insta","fone":"(69) 98107-5988","wa":"5569981075988"},{"nome":"Eduarda Neves Clit Enzi","fone":"(69) 99270-7869","wa":"5569992707869"},{"nome":"Edvania Bauruc Camarim","fone":"(69) 98464-6266","wa":"5569984646266"},{"nome":"Elaine","fone":"(69) 99203-4348","wa":"5569992034348"},{"nome":"Elaine Clt","fone":"(69) 99392-3539","wa":"5569993923539"},{"nome":"Elaine Insta","fone":"(69) 99217-1415","wa":"5569992171415"},{"nome":"Elaine Pasdiora","fone":"(69) 99355-8729","wa":"5569993558729"},{"nome":"Elaine Prima","fone":"(69) 99387-9615","wa":"5569993879615"},{"nome":"Elaine Vestidos","fone":"(69) 99267-8331","wa":"5569992678331"},{"nome":"Elaine Vilaforte Corporal = agicjonar","fone":"(69) 99355-7400","wa":"5569993557400"},{"nome":"Eletricista Jonas","fone":"99285-0271","wa":"992850271"},{"nome":"Eliana Moura Gleiti","fone":"(69) 99245-2481","wa":"5569992452481"},{"nome":"Eliane","fone":"(69) 99243-6713","wa":"5569992436713"},{"nome":"Eliane","fone":"98120-2709","wa":"981202709"},{"nome":"Eliane Lyra Clit Insta","fone":"(69) 99342-7580","wa":"5569993427580"},{"nome":"Eliane Oliveira Pos Calar","fone":"(69) 99209-7102","wa":"5569992097102"},{"nome":"Eliane silva Shantal","fone":"(69) 99393-3759","wa":"5569993933759"},{"nome":"Elina Estrias","fone":"(69) 99243-2275","wa":"5569992432275"},{"nome":"Elis Regina","fone":"(69) 99232-8296","wa":"5569992328296"},{"nome":"Elisangela Brandao Clt I","fone":"(69) 99204-4662","wa":"5569992044662"},{"nome":"Elissandra Rodrigues Sm","fone":"(69) 99340-2281","wa":"5569993402281"},{"nome":"Eliza","fone":"(69) 99200-7691","wa":"5569992007691"},{"nome":"Eliza Sales","fone":"(69) 9355-6294","wa":"556993556294"},{"nome":"Eloiza Telles Cit Insta","fone":"(69) 99301-3392","wa":"5569993013392"},{"nome":"Ely Santos Insta","fone":"99204-6529","wa":"992046529"},{"nome":"Elza","fone":"(69) 99956-8321","wa":"5569999568321"},{"nome":"Embaixadora De Vendas","fone":"(69) 98114-8454","wa":"5569981148454"},{"nome":"Emilia Kelen Clit Insta","fone":"(69) 99357-1797","wa":"5569993571797"},{"nome":"Emilly Clinica","fone":"(69) 99207-4652","wa":"5569992074652"},{"nome":"Emilly Maxine Alves de","fone":"(69) 99232-5955","wa":"5569992325955"},{"nome":"Emily Cit Insta","fone":"(69) 99245-9439","wa":"5569992459439"},{"nome":"Emily Duenhas Duenhas","fone":"(69) 99994-2120","wa":"5569999942120"},{"nome":"Emily Farias Clit Isnta","fone":"(69) 99265-6481","wa":"5569992656481"},{"nome":"Emily Paula Strior","fone":"98501-4441","wa":"985014441"},{"nome":"Energia GT","fone":"(69) 99274-2208","wa":"5569992742208"},{"nome":"Energisa Rondo6nia","fone":"(69) 99358-9673","wa":"5569993589673"},{"nome":"Enfermeira Renata Bionutri","fone":"(69) 99989-0562","wa":"5569999890562"},{"nome":"Erica Cristina","fone":"(69) 99909-7027","wa":"5569999097027"},{"nome":"Erica Cristina Clt & AX","fone":"(69) 8421-8951","wa":"556984218951"},{"nome":"Erica Frées Pos Op","fone":"(69) 99355-5334","wa":"5569993555334"},{"nome":"Erica Palacio","fone":"(69) 99251-9229","wa":"5569992519229"},{"nome":"Erika","fone":"(69) 98122-7027","wa":"5569981227027"},{"nome":"Erika","fone":"(69) 99282-5108","wa":"5569992825108"},{"nome":"Erika Lima Clit Limpeza lI","fone":"(69) 99396-7166","wa":"5569993967166"},{"nome":"Erika Vilca Clt WwW","fone":"(69) 9970-7377","wa":"556999707377"},{"nome":"Esfirra","fone":"(69) 99318-1751","wa":"5569993181751"},{"nome":"Essentia Pharma","fone":"(48) 98802-9876","wa":"5548988029876"},{"nome":"Estefani Cit Limpeza","fone":"(69) 9240-6275","wa":"556992406275"},{"nome":"Estética Loira","fone":"(69) 99221-5689","wa":"5569992215689"},{"nome":"Eva","fone":"(69) 99271-5708","wa":"5569992715708"},{"nome":"Eva","fone":"9995-9557","wa":"99959557"},{"nome":"Evelin","fone":"99282-7207","wa":"992827207"},{"nome":"Evelin Portugal","fone":"(69) 99382-4257","wa":"5569993824257"},{"nome":"Evelyn","fone":"(11) 3228-0751","wa":"551132280751"},{"nome":"Evelyn Klaumann","fone":"(69) 98115-2171","wa":"5569981152171"},{"nome":"Evelyn Lopez","fone":"(69) 99229-0669","wa":"5569992290669"},{"nome":"Evelyn Mendes Indicaca","fone":"(69) 99304-6731","wa":"5569993046731"},{"nome":"Fabiana","fone":"(69) 99287-3449","wa":"5569992873449"},{"nome":"Fabiana Centro Estética","fone":"(69) 99315-6946","wa":"5569993156946"},{"nome":"Fabiana clt","fone":"(69) 99282-4226","wa":"5569992824226"},{"nome":"Fabiana Clt Insta","fone":"(69) 99970-7848","wa":"5569999707848"},{"nome":"Fabiana Rocha","fone":"(69) 99371-4863","wa":"5569993714863"},{"nome":"Fabiane","fone":"(69) 99350-7017","wa":"5569993507017"},{"nome":"Fabiane Buscariollo Insta a qicjonar","fone":"(69) 98445-1660","wa":"5569984451660"},{"nome":"Fabiane Clit","fone":"(69) 99222-2230","wa":"5569992222230"},{"nome":"Fabiane Clit","fone":"99334-5725","wa":"993345725"},{"nome":"Fabiula Arquiteta","fone":"(69) 99361-1001","wa":"5569993611001"},{"nome":"Fachada Luciano","fone":"(69) 9289-7771","wa":"556992897771"},{"nome":"Farma","fone":"(69) 99925-5050","wa":"5569999255050"},{"nome":"Farmacia Dira","fone":"(69) 99272-7210","wa":"5569992727210"},{"nome":"Fatima","fone":"98141-7150","wa":"981417150"},{"nome":"Fatima Renata","fone":"(69) 99389-1874","wa":"5569993891874"},{"nome":"Faustiana Cavalcante B","fone":"(69) 99247-1369","wa":"5569992471369"},{"nome":"Fernanda","fone":"(69) 8484-9800","wa":"556984849800"},{"nome":"Fernanda Araujo Clit Inta","fone":"(69) 99346-9669","wa":"5569993469669"},{"nome":"Fernanda Ferreira","fone":"(69) 99342-9957","wa":"5569993429957"},{"nome":"Fernanda Nutri","fone":"(69) 99935-5600","wa":"5569999355600"},{"nome":"Fernanda Peixer Peixer","fone":"(69) 98471-1351","wa":"5569984711351"},{"nome":"Fernanda Tiele","fone":"(69) 99203-1817","wa":"5569992031817"},{"nome":"Fiama Javaski Siqueira","fone":"(69) 99274-9811","wa":"5569992749811"},{"nome":"Fibra 2","fone":"(69) 99213-2648","wa":"5569992132648"},{"nome":"Fibra 3","fone":"(69) 4062-4422","wa":"556940624422"},{"nome":"Fimca","fone":"(69) 3217-8900","wa":"556932178900"},{"nome":"Flavia @SaoLucas","fone":"(69) 9310-7886","wa":"556993107886"},{"nome":"Flavia Macedo Clt Pele","fone":"(69) 99247-8656","wa":"5569992478656"},{"nome":"Flavia Olx","fone":"(69) 99243-6451","wa":"5569992436451"},{"nome":"Flavia Silva Clit Inta P","fone":"(69) 99284-4204","wa":"5569992844204"},{"nome":"Flavia Striort","fone":"(69) 99208-5531","wa":"5569992085531"},{"nome":"Floricultura","fone":"(69) 99379-7201","wa":"5569993797201"},{"nome":"Fotografa Valéria","fone":"(69) 99308-6609","wa":"5569993086609"},{"nome":"Franciane","fone":"(55) 99360-0630","wa":"5555993600630"},{"nome":"Francileida Clit","fone":"(69) 99247-3449","wa":"5569992473449"},{"nome":"Funeraria","fone":"(69) 98488-0067","wa":"5569984880067"},{"nome":"Gabriela 8","fone":"(69) 99238-3763","wa":"5569992383763"},{"nome":"Gabriela Da Silva","fone":"(69) 99217-1380","wa":"5569992171380"},{"nome":"Gabrielle Limpeza de pel","fone":"(69) 99271-2440","wa":"5569992712440"},{"nome":"Gavea News","fone":"(21) 99509-3950","wa":"5521995093950"},{"nome":"Geane Camarim","fone":"(69) 98466-0086","wa":"5569984660086"},{"nome":"Geane Lopes","fone":"(69) 98409-3072","wa":"5569984093072"},{"nome":"Geisa Clt","fone":"(69) 99311-0728","wa":"5569993110728"},{"nome":"Geisa Clt","fone":"(69) 98416-5199","wa":"5569984165199"},{"nome":"Geovana","fone":"(69) 99909-9531","wa":"5569999099531"},{"nome":"Geovana","fone":"(69) 99323-1294","wa":"5569993231294"},{"nome":"Geovana Tiele","fone":"(69) 99238-3853","wa":"5569992383853"},{"nome":"Gevania Clit Limpeza De","fone":"(69) 98423-9975","wa":"5569984239975"},{"nome":"Giovana","fone":"(69) 99201-7882","wa":"5569992017882"},{"nome":"Giovana Calcados","fone":"(69) 98471-8795","wa":"5569984718795"},{"nome":"Giovana Clt Tieli","fone":"(69) 99218-4566","wa":"5569992184566"},{"nome":"Giovanacavalca Cit","fone":"(69) 98494-7345","wa":"5569984947345"},{"nome":"Giovanna Loures","fone":"(69) 98112-9304","wa":"5569981129304"},{"nome":"Gisele","fone":"(69) 99314-8481","wa":"5569993148481"},{"nome":"Gisele","fone":"(69) 99314-8581","wa":"5569993148581"},{"nome":"Glaucia","fone":"(69) 99283-3423","wa":"5569992833423"},{"nome":"Gleice Araujo Insta","fone":"(69) 99379-6430","wa":"5569993796430"},{"nome":"Gleice Santos Insta","fone":"(69) 99247-6176","wa":"5569992476176"},{"nome":"Gleici Zap","fone":"(69) 99370-7561","wa":"5569993707561"},{"nome":"Glenda","fone":"99928-7858","wa":"999287858"},{"nome":"Glenda Bezerra Insta","fone":"(69) 99392-5234","wa":"5569993925234"},{"nome":"Gloria Bronze","fone":"(69) 99213-0442","wa":"5569992130442"},{"nome":"Gloria Vieira Insta","fone":"(69) 98134-5528","wa":"5569981345528"},{"nome":"Graca HB","fone":"(69) 3216-5721","wa":"556932165721"},{"nome":"Graciana","fone":"(69) 9919-0986","wa":"556999190986"},{"nome":"Grafica Futura","fone":"(69) 99357-6060","wa":"5569993576060"},{"nome":"Graga","fone":"(69) 9246-8362","wa":"556992468362"},{"nome":"Graga Clit","fone":"(69) 99345-6751","wa":"5569993456751"},{"nome":"Gravilene Pimenta Ferna","fone":"(69) 99969-7146","wa":"5569999697146"},{"nome":"Hanita Neves","fone":"(69) 99329-8425","wa":"5569993298425"},{"nome":"Hanna Ferreira","fone":"(69) 99348-8860","wa":"5569993488860"},{"nome":"Hannaira Souza Clit Estr","fone":"(69) 99935-4159","wa":"5569999354159"},{"nome":"Helena Insta","fone":"(69) 99350-6756","wa":"5569993506756"},{"nome":"Heloisa Cavalcante Prin","fone":"(69) 99341-9014","wa":"5569993419014"},{"nome":"Hianka","fone":"(69) 8476-2584","wa":"556984762584"},{"nome":"Hianka SI","fone":"(69) 99205-6500","wa":"5569992056500"},{"nome":"Horrana Galvaoclit Insta","fone":"(69) 99253-4723","wa":"5569992534723"},{"nome":"Iislane fernandes","fone":"(69) 99955-4584","wa":"5569999554584"},{"nome":"ikepella","fone":"(69) 99381-7177","wa":"5569993817177"},{"nome":"Imobiliaria SerMais","fone":"(69) 99910-0510","wa":"5569999100510"},{"nome":"Ina Silva Insta","fone":"(69) 99251-4223","wa":"5569992514223"},{"nome":"India Maquiagem","fone":"(69) 9243-6589","wa":"556992436589"},{"nome":"Insta","fone":"(69) 99978-9086","wa":"5569999789086"},{"nome":"Insta","fone":"(69) 99227-4601","wa":"5569992274601"},{"nome":"Insta Clt","fone":"(68) 9963-7909","wa":"556899637909"},{"nome":"Isa Taro","fone":"(69) 8115-9104","wa":"556981159104"},{"nome":"Isa Tiele","fone":"(69) 99353-6669","wa":"5569993536669"},{"nome":"Isabela Amaral Insta","fone":"(69) 99367-1064","wa":"5569993671064"},{"nome":"Isabela Caroline Clit Tieli","fone":"(69) 99201-1176","wa":"5569992011176"},{"nome":"Isabela Insta","fone":"(69) 99385-3167","wa":"5569993853167"},{"nome":"Isabela Instq","fone":"(45) 99989-2413","wa":"5545999892413"},{"nome":"Isabella","fone":"(69) 99328-2132","wa":"5569993282132"},{"nome":"Iva Pos","fone":"(69) 99397-5820","wa":"5569993975820"},{"nome":"Ivana","fone":"(69) 99231-7488","wa":"5569992317488"},{"nome":"Iveliny Drenagem","fone":"(69) 99376-8696","wa":"5569993768696"},{"nome":"Ivete","fone":"99358-8697","wa":"993588697"},{"nome":"Iza Insta","fone":"(69) 99929-7272","wa":"5569999297272"},{"nome":"Iza Paiva","fone":"(69) 98169-8958","wa":"5569981698958"},{"nome":"izabel","fone":"(69) 99263-1259","wa":"5569992631259"},{"nome":"Izabela Cit","fone":"(69) 99994-7722","wa":"5569999947722"},{"nome":"Izabelle Camara","fone":"(69) 99935-8535","wa":"5569999358535"},{"nome":"Izamara","fone":"99294-8483","wa":"992948483"},{"nome":"Jacqueline Suzana","fone":"(69) 98441-3000","wa":"5569984413000"},{"nome":"Jaiane Carvalho Clit Insta","fone":"(69) 99364-6226","wa":"5569993646226"},{"nome":"Jana","fone":"(69) 99225-5251","wa":"5569992255251"},{"nome":"Jana Loira","fone":"(69) 99204-8414","wa":"5569992048414"},{"nome":"Jana Morena Pos","fone":"(69) 99996-5611","wa":"5569999965611"},{"nome":"Janaina","fone":"99211-3141","wa":"992113141"},{"nome":"Janaina Andrade Bonec","fone":"(68) 9609-5697","wa":"556896095697"},{"nome":"Janaina Clit Insta Gravida","fone":"(69) 99211-3142","wa":"5569992113142"},{"nome":"Janaina Honorato Clit Inta","fone":"(69) 99263-3636","wa":"5569992633636"},{"nome":"Janaina Ribeiro Drenagem","fone":"99986-2597","wa":"999862597"},{"nome":"Janaina Samana","fone":"(69) 9911-8619","wa":"556999118619"},{"nome":"Janda","fone":"(69) 98427-2001","wa":"5569984272001"},{"nome":"Jane Camarim","fone":"(69) 98458-8458","wa":"5569984588458"},{"nome":"Jane Panificadora","fone":"(69) 99285-9423","wa":"5569992859423"},{"nome":"Janela","fone":"(69) 99297-6097","wa":"5569992976097"},{"nome":"Janete Pessoa Da Silva","fone":"(69) 99239-3933","wa":"5569992393933"},{"nome":"Jaqueline /gleiti","fone":"(69) 99278-7997","wa":"5569992787997"},{"nome":"Jaqueline Kaspary CItl","fone":"(69) 99311-0072","wa":"5569993110072"},{"nome":"Jaqueline Lara Insta","fone":"(69) 99336-0023","wa":"5569993360023"},{"nome":"Jeovana Insta","fone":"(69) 99391-1737","wa":"5569993911737"},{"nome":"Jessica","fone":"99367-5396","wa":"993675396"},{"nome":"Jessica Carla Pos-Bariat","fone":"(69) 99984-8666","wa":"5569999848666"},{"nome":"Jessica Clit Insta","fone":"(69) 99291-9921","wa":"5569992919921"},{"nome":"Jessica da Silva Franga I","fone":"(69) 99371-4406","wa":"5569993714406"},{"nome":"Jessica Insta","fone":"(69) 8473-4465","wa":"556984734465"},{"nome":"Jessica Larissa","fone":"(69) 98108-5552","wa":"5569981085552"},{"nome":"Jessica Lima","fone":"(69) 99343-5972","wa":"5569993435972"},{"nome":"Jessica Mariano","fone":"(69) 99323-4064","wa":"5569993234064"},{"nome":"Jessica Modeladora","fone":"(69) 99332-2573","wa":"5569993322573"},{"nome":"Jessica Oliveira","fone":"(69) 99327-8812","wa":"5569993278812"},{"nome":"JESSICA PATRICIA","fone":"(69) 98417-2370","wa":"5569984172370"},{"nome":"Jessica Pos Op","fone":"(69) 99330-8132","wa":"5569993308132"},{"nome":"Jessica Sl","fone":"(69) 99974-1930","wa":"5569999741930"},{"nome":"JFa Limpeza De Pele","fone":"(69) 99219-6321","wa":"5569992196321"},{"nome":"Jhenifer","fone":"99376-9538","wa":"993769538"},{"nome":"Jhenifer Insta","fone":"(69) 98500-7872","wa":"5569985007872"},{"nome":"Joana Olx","fone":"(69) 99227-7455","wa":"5569992277455"},{"nome":"Joana Shantal","fone":"(69) 99224-9347","wa":"5569992249347"},{"nome":"Joelma","fone":"(69) 99350-5859","wa":"5569993505859"},{"nome":"Joelma","fone":"(69) 99279-5358","wa":"5569992795358"},{"nome":"Joelma Rh","fone":"(92) 9305-4645","wa":"559293054645"},{"nome":"Joelma Rh","fone":"(69) 99226-6109","wa":"5569992266109"},{"nome":"Joelma Thiago","fone":"99239-9883","wa":"992399883"},{"nome":"Joice","fone":"(69) 99204-8434","wa":"5569992048434"},{"nome":"Jonata","fone":"(69) 99213-4875","wa":"5569992134875"},{"nome":"Josana Napaes Tiele","fone":"(69) 98109-1813","wa":"5569981091813"},{"nome":"Josi","fone":"(69) 99911-8499","wa":"5569999118499"},{"nome":"Josi Camarim","fone":"(69) 99274-8832","wa":"5569992748832"},{"nome":"Josi Carpes Makeup","fone":"(51) 99223-3117","wa":"5551992233117"},{"nome":"Josiane Clit","fone":"(69) 99956-2122","wa":"5569999562122"},{"nome":"Josy Clit Insta","fone":"(69) 99236-2129","wa":"5569992362129"},{"nome":"Josy Santos ¢s","fone":"(69) 99378-2122","wa":"5569993782122"},{"nome":"Josy Souza Insta","fone":"(69) 9301-2721","wa":"556993012721"},{"nome":"Jucelia Massagem","fone":"98102-5844","wa":"981025844"},{"nome":"Jucicleia","fone":"(69) 99379-0396","wa":"5569993790396"},{"nome":"Julia","fone":"(69) 99325-4494","wa":"5569993254494"},{"nome":"Julia Calga","fone":"(69) 99200-0440","wa":"5569992000440"},{"nome":"Julia Face","fone":"(69) 8495-4739","wa":"556984954739"},{"nome":"Juliana Braga da mata A","fone":"(69) 98473-2844","wa":"5569984732844"},{"nome":"Juliana Camurca","fone":"(69) 99284-1041","wa":"5569992841041"},{"nome":"Juliana Costa","fone":"(69) 99302-4282","wa":"5569993024282"},{"nome":"Juliana Da Silva Camarim agicjonar","fone":"(69) 98449-6195","wa":"5569984496195"},{"nome":"Juliana Ferreira Cit Insta","fone":"(69) 98496-2334","wa":"5569984962334"},{"nome":"Juliana Ferreira Clit Pos","fone":"(69) 99327-8805","wa":"5569993278805"},{"nome":"Juliana Jeny","fone":"(69) 99913-7430","wa":"5569999137430"},{"nome":"Juliana Leite Cit Insta","fone":"(69) 99203-8421","wa":"5569992038421"},{"nome":"Juliana Limpeza","fone":"(69) 99278-3954","wa":"5569992783954"},{"nome":"Juliana Oliveira aa","fone":"(69) 99356-4313","wa":"5569993564313"},{"nome":"Juliana Rios Geisa","fone":"(69) 99267-4351","wa":"5569992674351"},{"nome":"Juliana Rocha Pos","fone":"(69) 99255-2120","wa":"5569992552120"},{"nome":"Juliana Taoing Clit","fone":"(69) 99205-4268","wa":"5569992054268"},{"nome":"Juliene Dos Santos carv","fone":"(69) 98127-9011","wa":"5569981279011"},{"nome":"Jéssica Lolita","fone":"(69) 99289-7812","wa":"5569992897812"},{"nome":"Jéssica Orientadora De","fone":"(69) 98100-1791","wa":"5569981001791"},{"nome":"Jéssyka Rayane Isnta","fone":"(69) 98119-7666","wa":"5569981197666"},{"nome":"Kamila SI","fone":"(69) 99386-2753","wa":"5569993862753"},{"nome":"Kamila Store Isnta","fone":"(69) 99386-6565","wa":"5569993866565"},{"nome":"Karen Maze","fone":"(69) 99967-4182","wa":"5569999674182"},{"nome":"Karen Ortiz Clt Drenagem","fone":"(69) 99241-1413","wa":"5569992411413"},{"nome":"Karina &","fone":"(69) 99237-6372","wa":"5569992376372"},{"nome":"Karina Jbc","fone":"(97) 98438-6507","wa":"5597984386507"},{"nome":"Karina Rose De Mer","fone":"(53) 99935-3011","wa":"5553999353011"},{"nome":"Karina Silva Clt Isnta","fone":"(69) 99360-8867","wa":"5569993608867"},{"nome":"Karine Andrade Insta","fone":"99245-1616","wa":"992451616"},{"nome":"Karine Sousa","fone":"(69) 99381-4964","wa":"5569993814964"},{"nome":"Karla cavalcante","fone":"(69) 99236-2991","wa":"5569992362991"},{"nome":"Karla Venancio | Marketi","fone":"(69) 99297-1422","wa":"5569992971422"},{"nome":"Kassia","fone":"(69) 99314-4833","wa":"5569993144833"},{"nome":"Kassia Carolina Cartao","fone":"(69) 99334-2266","wa":"5569993342266"},{"nome":"Kassia Clit","fone":"(69) 99287-6630","wa":"5569992876630"},{"nome":"Katia Queiroz de Souza","fone":"(69) 99225-0383","wa":"5569992250383"},{"nome":"Katiana Cit Camarim","fone":"(66) 99725-8499","wa":"5566997258499"},{"nome":"Katila LOLITA","fone":"(69) 99327-6466","wa":"5569993276466"},{"nome":"Katilucia","fone":"(69) 99258-5563","wa":"5569992585563"},{"nome":"Kaylla Fit Insta","fone":"(69) 99604-3501","wa":"5569996043501"},{"nome":"Keila Cit","fone":"(68) 9990-8206","wa":"556899908206"},{"nome":"Keila Tiele","fone":"(69) 98101-9369","wa":"5569981019369"},{"nome":"Kelen","fone":"98137-0615","wa":"981370615"},{"nome":"Kelen Gabriela","fone":"(69) 99388-3176","wa":"5569993883176"},{"nome":"Kelen Gabriela","fone":"(69) 98123-3504","wa":"5569981233504"},{"nome":"Kelly Cristina","fone":"(69) 99224-5285","wa":"5569992245285"},{"nome":"Kelly Sobrancelhas","fone":"(69) 99388-8618","wa":"5569993888618"},{"nome":"Kelly ~ Clit Insta","fone":"(69) 99257-6998","wa":"5569992576998"},{"nome":"Kessia Make","fone":"(69) 99332-2940","wa":"5569993322940"},{"nome":"Kessia Sabino Isnta","fone":"(69) 9258-3062","wa":"556992583062"},{"nome":"Kida Botelho Insta","fone":"(69) 99224-5269","wa":"5569992245269"},{"nome":"Kira Garcez","fone":"(69) 99370-6013","wa":"5569993706013"},{"nome":"Kissya","fone":"(69) 98121-7608","wa":"5569981217608"},{"nome":"Lais Marques Clit Isnta","fone":"(69) 99225-7986","wa":"5569992257986"},{"nome":"Lais Silva Clt","fone":"(69) 99249-5213","wa":"5569992495213"},{"nome":"Lais Silva Insta","fone":"(69) 99212-9841","wa":"5569992129841"},{"nome":"Laissa Carvalho","fone":"(69) 99325-7466","wa":"5569993257466"},{"nome":"Lara Abreu","fone":"(69) 9264-2626","wa":"556992642626"},{"nome":"Lara Fimca","fone":"(69) 99270-3027","wa":"5569992703027"},{"nome":"Laressa Lima Natasha","fone":"(69) 99224-9363","wa":"5569992249363"},{"nome":"Laricia Gleiti","fone":"(69) 99293-5368","wa":"5569992935368"},{"nome":"Larissa","fone":"(69) 8116-6691","wa":"556981166691"},{"nome":"Larissa Alfaia Fit Insta","fone":"(69) 99604-7726","wa":"5569996047726"},{"nome":"Larissa Alfaia Insta","fone":"(69) 99600-6781","wa":"5569996006781"},{"nome":"Larissa Anita","fone":"(69) 99600-5047","wa":"5569996005047"},{"nome":"Larissa Cella","fone":"(69) 99236-8087","wa":"5569992368087"},{"nome":"Larissa Clt","fone":"98458-5078","wa":"984585078"},{"nome":"Larissa Clt","fone":"99213-8580","wa":"992138580"},{"nome":"Larissa Cristina Radio","fone":"(69) 99273-9695","wa":"5569992739695"},{"nome":"Larissa Guerra Estagio","fone":"(38) 99153-5025","wa":"5538991535025"},{"nome":"Larissa Insta","fone":"(69) 99294-8709","wa":"5569992948709"},{"nome":"Larissa Oliveira Clt","fone":"(11) 98860-0335","wa":"5511988600335"},{"nome":"Larissa Oliveira Insta","fone":"(69) 9298-6529","wa":"556992986529"},{"nome":"Laura Beatriz Albuquerq","fone":"(69) 99391-5941","wa":"5569993915941"},{"nome":"Laura Isabelly Filha Marta","fone":"(69) 99398-2122","wa":"5569993982122"},{"nome":"Laura Raposo Insta","fone":"(69) 99297-5466","wa":"5569992975466"},{"nome":"Laura Ticiane Clt","fone":"(69) 99325-7549","wa":"5569993257549"},{"nome":"Leia Perfume","fone":"(69) 98406-0646","wa":"5569984060646"},{"nome":"leila","fone":"(69) 99983-7383","wa":"5569999837383"},{"nome":"Leila Camarim","fone":"(69) 99228-9603","wa":"5569992289603"},{"nome":"Leila Clit","fone":"(69) 99314-0716","wa":"5569993140716"},{"nome":"Leila Clt ici","fone":"(69) 99918-1818","wa":"5569999181818"},{"nome":"Leila Clt Insta","fone":"(69) 98125-3083","wa":"5569981253083"},{"nome":"Lela","fone":"(69) 99253-2082","wa":"5569992532082"},{"nome":"Leticia","fone":"(69) 99220-5791","wa":"5569992205791"},{"nome":"Leticia da Costa pedriel","fone":"(69) 99390-5901","wa":"5569993905901"},{"nome":"Leticia Enielle Cit Insta","fone":"(65) 99936-3015","wa":"5565999363015"},{"nome":"Leticia Gabriela","fone":"(69) 99250-4774","wa":"5569992504774"},{"nome":"Leticia Jacoboski","fone":"(69) 99967-2999","wa":"5569999672999"},{"nome":"Leticia Vitoria","fone":"(69) 99956-6188","wa":"5569999566188"},{"nome":"Leticia Ximenes Clit Inta","fone":"(69) 98441-2645","wa":"5569984412645"},{"nome":"Lia Valerio","fone":"99204-3655","wa":"992043655"},{"nome":"Lia Valerio","fone":"(69) 99300-7358","wa":"5569993007358"},{"nome":"Lia Vitoria","fone":"(69) 99922-0787","wa":"5569999220787"},{"nome":"Lilia","fone":"(69) 99226-9693","wa":"5569992269693"},{"nome":"Lilia Tati","fone":"(69) 98133-0337","wa":"5569981330337"},{"nome":"Lilian Andrade Limpeza","fone":"(69) 98453-8730","wa":"5569984538730"},{"nome":"Liliane Clt Insta","fone":"(69) 99334-8165","wa":"5569993348165"},{"nome":"Liliane Indicacao Camila","fone":"(42) 99961-0358","wa":"5542999610358"},{"nome":"Limpeza De Pele","fone":"(69) 99951-0309","wa":"5569999510309"},{"nome":"Limpeza De Pele Indicac","fone":"(69) 99317-2508","wa":"5569993172508"},{"nome":"Linda","fone":"(69) 99204-4310","wa":"5569992044310"},{"nome":"Linda Ftr","fone":"(69) 99380-1768","wa":"5569993801768"},{"nome":"Lisa Pedot Faris Diego","fone":"(69) 98408-4947","wa":"5569984084947"},{"nome":"Lisboa Atacadao Do Vidro","fone":"(69) 99260-0673","wa":"5569992600673"},{"nome":"Livia Costa - Jornalista","fone":"(69) 98111-8558","wa":"5569981118558"},{"nome":"Livia Insta","fone":"(69) 99364-4337","wa":"5569993644337"},{"nome":"Loja","fone":"(69) 99221-8929","wa":"5569992218929"},{"nome":"Loja V A Descartaveis","fone":"(69) 99206-8836","wa":"5569992068836"},{"nome":"Lora Cit Insta","fone":"(69) 99275-4442","wa":"5569992754442"},{"nome":"Lorana Lima Striot","fone":"(69) 99295-6862","wa":"5569992956862"},{"nome":"Lorena Clit Insta","fone":"(69) 99218-2474","wa":"5569992182474"},{"nome":"Lorena Pimentel Insta","fone":"(69) 99352-3897","wa":"5569993523897"},{"nome":"Lorenna Insta","fone":"(69) 99205-5216","wa":"5569992055216"},{"nome":"Luana","fone":"(69) 99309-7902","wa":"5569993097902"},{"nome":"Luana Calixto ae","fone":"(69) 99216-8186","wa":"5569992168186"},{"nome":"Luana Endermo","fone":"(47) 99131-7851","wa":"5547991317851"},{"nome":"Luana Negreiros Insta","fone":"(69) 99223-6860","wa":"5569992236860"},{"nome":"Luana Pos Op","fone":"(69) 98101-2637","wa":"5569981012637"},{"nome":"Luana Prata","fone":"(69) 99317-1113","wa":"5569993171113"},{"nome":"Luana Samana","fone":"(69) 99930-2725","wa":"5569999302725"},{"nome":"Luara Make","fone":"(69) 99931-6241","wa":"5569999316241"},{"nome":"Luciana Persegono Issta","fone":"(69) 98439-9765","wa":"5569984399765"},{"nome":"Lucilea Arruda Insta","fone":"(69) 99229-8175","wa":"5569992298175"},{"nome":"Lucinha Pé","fone":"(69) 99226-5451","wa":"5569992265451"},{"nome":"Lucivania Clt","fone":"(69) 99379-6639","wa":"5569993796639"},{"nome":"Luiza Clt","fone":"(69) 99355-2311","wa":"5569993552311"},{"nome":"Luiza Val","fone":"(69) 98402-8804","wa":"5569984028804"},{"nome":"Luma Clt","fone":"9334-8484","wa":"93348484"},{"nome":"Luma Crio locagées","fone":"(69) 98122-1555","wa":"5569981221555"},{"nome":"Luma Estetica Avangada","fone":"(69) 99294-4342","wa":"5569992944342"},{"nome":"Luma Salomao Clit Cleide","fone":"(69) 98418-1977","wa":"5569984181977"},{"nome":"Lunara Valverde","fone":"(69) 99379-0530","wa":"5569993790530"},{"nome":"Léa sousa Clt Inficacao","fone":"(69) 99312-0756","wa":"5569993120756"},{"nome":"Maca Portatil","fone":"(69) 99278-7146","wa":"5569992787146"},{"nome":"Madalena Dias","fone":"(69) 99951-2272","wa":"5569999512272"},{"nome":"Magda Tiele","fone":"(69) 9367-1689","wa":"556993671689"},{"nome":"Maiara Boneca","fone":"(69) 99208-4841","wa":"5569992084841"},{"nome":"Maisa Insta","fone":"(69) 99270-2048","wa":"5569992702048"},{"nome":"Maisa Sousa Camarim","fone":"(68) 9939-0190","wa":"556899390190"},{"nome":"Mara Camarim","fone":"(69) 99222-0664","wa":"5569992220664"},{"nome":"Mara Cristina","fone":"9290-5017","wa":"92905017"},{"nome":"Mara Gomes","fone":"99298-7004","wa":"992987004"},{"nome":"Marcela","fone":"(69) 99293-8002","wa":"5569992938002"},{"nome":"Marcela Clit","fone":"(69) 99239-3213","wa":"5569992393213"},{"nome":"Marcela Evangel","fone":"(69) 99304-6235","wa":"5569993046235"},{"nome":"Marcela Gleiti","fone":"(69) 9277-6143","wa":"556992776143"},{"nome":"Marcela y","fone":"(69) 99399-4397","wa":"5569993994397"},{"nome":"Marcenaria","fone":"(69) 99383-6080","wa":"5569993836080"},{"nome":"Marcia Alves Clt Isnta","fone":"(69) 99901-0405","wa":"5569999010405"},{"nome":"Marcia Cit","fone":"(69) 99332-7750","wa":"5569993327750"},{"nome":"Marcia Cit","fone":"(69) 99961-3180","wa":"5569999613180"},{"nome":"Marcia CltIsnta","fone":"(69) 99269-3910","wa":"5569992693910"},{"nome":"Marcia Ct","fone":"(69) 99342-4334","wa":"5569993424334"},{"nome":"Marcia Insta","fone":"(69) 9940-3120","wa":"556999403120"},{"nome":"Marcia Luna","fone":"(69) 99321-4096","wa":"5569993214096"},{"nome":"Marcia Machado Insta","fone":"(69) 99398-9693","wa":"5569993989693"},{"nome":"Marcia Nunes Insta","fone":"(69) 99351-7487","wa":"5569993517487"},{"nome":"Marcia Patrick","fone":"(69) 98156-7023","wa":"5569981567023"},{"nome":"Marcia Shantal","fone":"(69) 99971-6659","wa":"5569999716659"},{"nome":"Marcia Ultrassom","fone":"(69) 98121-3494","wa":"5569981213494"},{"nome":"Maria Amanda","fone":"(69) 99316-1708","wa":"5569993161708"},{"nome":"Maria Clara","fone":"(69) 99383-9484","wa":"5569993839484"},{"nome":"Maria Clara Fit Enzimas","fone":"(69) 99310-1121","wa":"5569993101121"},{"nome":"Maria Clara Prado Clt","fone":"(69) 99283-2131","wa":"5569992832131"},{"nome":"Maria Clit","fone":"(69) 99258-0645","wa":"5569992580645"},{"nome":"Maria Das Gracas","fone":"(99) 9996-2333","wa":"559999962333"},{"nome":"Maria Do Socorro Queiroz","fone":"(69) 99979-7668","wa":"5569999797668"},{"nome":"Maria Eduarda Clit Tiele","fone":"(69) 99936-9439","wa":"5569999369439"},{"nome":"Maria Eliane","fone":"(69) 99304-9981","wa":"5569993049981"},{"nome":"Maria Ferreira Clt","fone":"(69) 99254-3036","wa":"5569992543036"},{"nome":"Maria Gragas","fone":"99210-2702","wa":"992102702"},{"nome":"Maria Infante FIt Insta P","fone":"(69) 99314-6054","wa":"5569993146054"},{"nome":"Maria Jose","fone":"(69) 99956-8456","wa":"5569999568456"},{"nome":"Maria Just","fone":"(69) 99257-7775","wa":"5569992577775"},{"nome":"Maria Lucia","fone":"(69) 99265-1273","wa":"5569992651273"},{"nome":"Maria Luiza Insta","fone":"(69) 99291-8169","wa":"5569992918169"},{"nome":"Maria Luziane Marques","fone":"(69) 99237-5410","wa":"5569992375410"},{"nome":"Maria Mae Andressa","fone":"(69) 99369-4409","wa":"5569993694409"},{"nome":"Maria Paulo","fone":"(69) 99314-0785","wa":"5569993140785"},{"nome":"Maria Regina","fone":"(69) 99234-6921","wa":"5569992346921"},{"nome":"Maria Rosario","fone":"(69) 99284-6471","wa":"5569992846471"},{"nome":"Maria selma","fone":"(69) 99300-9652","wa":"5569993009652"},{"nome":"Maria Selma","fone":"(69) 9305-7308","wa":"556993057308"},{"nome":"Maria Selma","fone":"(62) 99844-3081","wa":"5562998443081"},{"nome":"Maria Sl","fone":"(69) 99221-0041","wa":"5569992210041"},{"nome":"Maria Thiago","fone":"(69) 99346-8753","wa":"5569993468753"},{"nome":"Maria vitoria De Solsa S","fone":"(69) 99361-6262","wa":"5569993616262"},{"nome":"Maria Zenaide Clit Insta","fone":"(69) 98401-1077","wa":"5569984011077"},{"nome":"Marialsa","fone":"(69) 99996-0185","wa":"5569999960185"},{"nome":"Mariana","fone":"99380-7699","wa":"993807699"},{"nome":"Mariana","fone":"99976-8551","wa":"999768551"},{"nome":"Mariana Clit Insta","fone":"(69) 99203-4036","wa":"5569992034036"},{"nome":"Mariana Inova","fone":"(69) 99390-7828","wa":"5569993907828"},{"nome":"Mariana Sobrinho Clt Is","fone":"(69) 99220-4447","wa":"5569992204447"},{"nome":"Marina","fone":"(69) 99316-8663","wa":"5569993168663"},{"nome":"Marina","fone":"99210-3060","wa":"992103060"},{"nome":"Marina","fone":"(69) 99318-5781","wa":"5569993185781"},{"nome":"Marina Mae Da Miria","fone":"(69) 99397-0933","wa":"5569993970933"},{"nome":"Marina Reis","fone":"99813-8820","wa":"998138820"},{"nome":"Marina Reis Clt","fone":"(69) 98138-8202","wa":"5569981388202"},{"nome":"Marinis","fone":"(69) 99286-0023","wa":"5569992860023"},{"nome":"Marla","fone":"(69) 99233-3447","wa":"5569992333447"},{"nome":"Marla Fernandes","fone":"(69) 99285-1545","wa":"5569992851545"},{"nome":"Marlene Diretora","fone":"(69) 3217-1229","wa":"556932171229"},{"nome":"Marlene Satilo","fone":"(69) 99281-5010","wa":"5569992815010"},{"nome":"Marlene Valderleia","fone":"(69) 99308-9545","wa":"5569993089545"},{"nome":"Marta Camarim","fone":"(69) 99276-0393","wa":"5569992760393"},{"nome":"Marta Clit","fone":"(69) 99274-8090","wa":"5569992748090"},{"nome":"Maryvane","fone":"(69) 99216-5363","wa":"5569992165363"},{"nome":"Massoterapia","fone":"(69) 99373-7420","wa":"5569993737420"},{"nome":"Matara","fone":"(69) 99280-3945","wa":"5569992803945"},{"nome":"Mel Clit","fone":"(69) 99369-7233","wa":"5569993697233"},{"nome":"Mel Rafa","fone":"(69) 98467-8699","wa":"5569984678699"},{"nome":"Melina","fone":"(69) 99344-5562","wa":"5569993445562"},{"nome":"Meryanny Melgar","fone":"(69) 9385-9927","wa":"556993859927"},{"nome":"Micaela","fone":"(41) 99863-1934","wa":"5541998631934"},{"nome":"Micaela Camarim","fone":"(69) 99355-3419","wa":"5569993553419"},{"nome":"Micaela Patricia","fone":"(69) 99305-9613","wa":"5569993059613"},{"nome":"Michele Braga","fone":"9238-6422","wa":"92386422"},{"nome":"Michele Carolina","fone":"(69) 99216-4734","wa":"5569992164734"},{"nome":"Michele Ferreira Shantal","fone":"(69) 98414-9800","wa":"5569984149800"},{"nome":"Michele Maria","fone":"(69) 98146-8888","wa":"5569981468888"},{"nome":"Michele Pilates","fone":"(69) 99235-7882","wa":"5569992357882"},{"nome":"Micheli Miranda","fone":"(69) 99993-6814","wa":"5569999936814"},{"nome":"Michelle Zanesco Pos","fone":"(69) 99251-3344","wa":"5569992513344"},{"nome":"Minha Clinica Arquitetura","fone":"(11) 94934-6997","wa":"5511949346997"},{"nome":"Mirela Costa Gleiti","fone":"(69) 99942-5355","wa":"5569999425355"},{"nome":"Miriam","fone":"(69) 99935-3354","wa":"5569999353354"},{"nome":"Mirian Fashion Insta","fone":"(69) 99993-5513","wa":"5569999935513"},{"nome":"Mirla Pinheiro","fone":"(69) 99291-9099","wa":"5569992919099"},{"nome":"Mistura Feminina Insta","fone":"(69) 99318-3755","wa":"5569993183755"},{"nome":"Moca Frutaria","fone":"(69) 99328-2503","wa":"5569993282503"},{"nome":"Mohara Silva Tiele","fone":"(69) 99210-5133","wa":"5569992105133"},{"nome":"Molina Advogados _|","fone":"(69) 99332-2424","wa":"5569993322424"},{"nome":"Monica Garcia","fone":"(69) 98122-7789","wa":"5569981227789"},{"nome":"Monica Rose De Me","fone":"(49) 9990-7455","wa":"554999907455"},{"nome":"Monique Cliente","fone":"99235-5041","wa":"992355041"},{"nome":"motorola","fone":"(19) 92262-0058","wa":"5519922620058"},{"nome":"Motorola","fone":"(19) 99863-0058","wa":"5519998630058"},{"nome":"motorola 5","fone":"(19) 98363-0058","wa":"5519983630058"},{"nome":"Mylena Cabral Clit Insta","fone":"(69) 99335-1221","wa":"5569993351221"},{"nome":"Naiara","fone":"(69) 99378-1494","wa":"5569993781494"},{"nome":"Naiara Lolita Estetica A","fone":"(69) 99942-7502","wa":"5569999427502"},{"nome":"Naiara Mana","fone":"(69) 99953-8728","wa":"5569999538728"},{"nome":"Nair Priscila Clt Mahatma","fone":"(69) 99361-1831","wa":"5569993611831"},{"nome":"Naira Duarte Podologa","fone":"(69) 99215-3211","wa":"5569992153211"},{"nome":"Najara Isnta","fone":"(69) 99266-1670","wa":"5569992661670"},{"nome":"Najara Talissa Costa Cit","fone":"(69) 99383-7932","wa":"5569993837932"},{"nome":"Nalva","fone":"(69) 99912-9275","wa":"5569999129275"},{"nome":"Nanda Fernandinho","fone":"(69) 99378-0812","wa":"5569993780812"},{"nome":"Nanda Insta","fone":"(69) 99949-1194","wa":"5569999491194"},{"nome":"Natalia","fone":"(69) 99256-6570","wa":"5569992566570"},{"nome":"Natalia Azevedo","fone":"(69) 99393-5901","wa":"5569993935901"},{"nome":"Natalia Mendonga Cama","fone":"99354-9415","wa":"993549415"},{"nome":"Natalia Ribeiro","fone":"(69) 99217-8244","wa":"5569992178244"},{"nome":"Nataraa","fone":"(69) 98107-8732","wa":"5569981078732"},{"nome":"Natasha Clit","fone":"(69) 99396-9369","wa":"5569993969369"},{"nome":"Natasha Mikella Clt Inst","fone":"(69) 98418-4619","wa":"5569984184619"},{"nome":"Natasha Mikella Clt Inst","fone":"(69) 99236-8534","wa":"5569992368534"},{"nome":"Nathalia Camargo","fone":"(69) 99210-4000","wa":"5569992104000"},{"nome":"Natuvida","fone":"(69) 3043-3157","wa":"556930433157"},{"nome":"Nayara Camarim","fone":"(69) 99932-5540","wa":"5569999325540"},{"nome":"Nedeska Shantal","fone":"(95) 98422-4603","wa":"5595984224603"},{"nome":"Neila Drenagem","fone":"(69) 99252-2955","wa":"5569992522955"},{"nome":"Neiva Cris","fone":"(69) 99986-0007","wa":"5569999860007"},{"nome":"Neivasogra Cerlas","fone":"(69) 99205-2076","wa":"5569992052076"},{"nome":"Nelma","fone":"99225-3795","wa":"992253795"},{"nome":"Nicole Oliveira Insta","fone":"(69) 99248-8838","wa":"5569992488838"},{"nome":"Nilda Esposa SL","fone":"(69) 99262-3785","wa":"5569992623785"},{"nome":"Nilza Cirugico","fone":"(69) 99282-0301","wa":"5569992820301"},{"nome":"Nilza Olx","fone":"99600-4576","wa":"996004576"},{"nome":"Noeli","fone":"(69) 99389-5512","wa":"5569993895512"},{"nome":"Noeli Salao","fone":"(69) 99389-2891","wa":"5569993892891"},{"nome":"Nubia Acessorios @5","fone":"(69) 98464-4916","wa":"5569984644916"},{"nome":"Odila","fone":"98446-3245","wa":"984463245"},{"nome":"Odila Cosméticos","fone":"(69) 3422-1440","wa":"556934221440"},{"nome":"Oficina","fone":"(69) 99375-2422","wa":"5569993752422"},{"nome":"Orientadora Uli","fone":"(69) 99218-0914","wa":"5569992180914"},{"nome":"Paloma Gimenes Pos Op","fone":"(69) 99363-1923","wa":"5569993631923"},{"nome":"Paloma PHD","fone":"(11) 93221-1492","wa":"5511932211492"},{"nome":"Paloma Silva ( Nao Insist","fone":"(69) 99232-0957","wa":"5569992320957"},{"nome":"Pamela","fone":"(69) 99280-5693","wa":"5569992805693"},{"nome":"Pamela Amorim Gleiti","fone":"(69) 99223-9611","wa":"5569992239611"},{"nome":"Pamela Busons Insta","fone":"(69) 99300-4992","wa":"5569993004992"},{"nome":"Pamela Carol","fone":"(69) 99271-7691","wa":"5569992717691"},{"nome":"Pamela Cristina Camarim","fone":"(69) 99293-6000","wa":"5569992936000"},{"nome":"Pamela Cunha. Encontr","fone":"(69) 99223-4940","wa":"5569992234940"},{"nome":"Pamela Ferreira","fone":"(69) 99920-0262","wa":"5569999200262"},{"nome":"Pamela Regina","fone":"(69) 99966-4765","wa":"5569999664765"},{"nome":"Pamela Rodrigues","fone":"(69) 98113-3152","wa":"5569981133152"},{"nome":"Pamela Vercesi","fone":"(17) 98833-9233","wa":"5517988339233"},{"nome":"Panela Cristina Insta","fone":"(69) 99220-4733","wa":"5569992204733"},{"nome":"Papelaria","fone":"98447-4508","wa":"984474508"},{"nome":"Pastora Clt","fone":"(69) 9228-8539","wa":"556992288539"},{"nome":"Patricia Carim","fone":"(69) 99297-7307","wa":"5569992977307"},{"nome":"Patricia Clit","fone":"(69) 99206-8742","wa":"5569992068742"},{"nome":"Patricia Damasceno","fone":"(69) 9966-9832","wa":"556999669832"},{"nome":"Patricia Damasceno Cli","fone":"(69) 99307-7337","wa":"5569993077337"},{"nome":"Patricia Damasceno Pes","fone":"(69) 99376-8878","wa":"5569993768878"},{"nome":"Patricia Frete","fone":"(97) 98429-1607","wa":"5597984291607"},{"nome":"Patricia microagulhame","fone":"(69) 99273-5197","wa":"5569992735197"},{"nome":"Patricia Pila Camarim M","fone":"(69) 98102-9986","wa":"5569981029986"},{"nome":"Patricia Pimenta","fone":"(69) 99960-9424","wa":"5569999609424"},{"nome":"Patricia Pimenta 2","fone":"(69) 99387-3834","wa":"5569993873834"},{"nome":"Paula","fone":"(69) 9253-1907","wa":"556992531907"},{"nome":"Paula Acessora Vestida","fone":"(92) 99344-2477","wa":"5592993442477"},{"nome":"Paula Camarim","fone":"(69) 99981-7871","wa":"5569999817871"},{"nome":"Paula Insta","fone":"(69) 99335-2473","wa":"5569993352473"},{"nome":"Paula marra pilates","fone":"(69) 99312-3047","wa":"5569993123047"},{"nome":"Paula Soares","fone":"(69) 99907-3266","wa":"5569999073266"},{"nome":"Paula sued","fone":"(69) 98111-5666","wa":"5569981115666"},{"nome":"Paulaaa","fone":"(69) 99385-7634","wa":"5569993857634"},{"nome":"Paulina","fone":"(69) 92001-1239","wa":"5569920011239"},{"nome":"Perdida","fone":"(69) 98455-8887","wa":"5569984558887"},{"nome":"Perdida Ads","fone":"(69) 99307-5937","wa":"5569993075937"},{"nome":"Perdida Google","fone":"(69) 99382-8129","wa":"5569993828129"},{"nome":"Perla Cirugico","fone":"(69) 99323-5074","wa":"5569993235074"},{"nome":"Poliana Clit","fone":"(69) 99294-7939","wa":"5569992947939"},{"nome":"Poliana Coimbra Mende","fone":"(69) 99264-5804","wa":"5569992645804"},{"nome":"Poliana Souza","fone":"(69) 98422-2188","wa":"5569984222188"},{"nome":"Poltrona Pos","fone":"98119-7233","wa":"981197233"},{"nome":"Poupa De Fruta","fone":"(69) 99389-6610","wa":"5569993896610"},{"nome":"Pricia Freitas Pos Operat","fone":"(69) 99380-1863","wa":"5569993801863"},{"nome":"Pricila Sa Sa Rosa Inta","fone":"(69) 99235-5741","wa":"5569992355741"},{"nome":"Priscila Emanuely","fone":"(69) 9202-0469","wa":"556992020469"},{"nome":"Priscila Matos Insta","fone":"(69) 99306-9716","wa":"5569993069716"},{"nome":"Priscila Miranda Clt Insta ja gicionar","fone":"(69) 99228-4424","wa":"5569992284424"},{"nome":"Priscila Rubim Placas","fone":"(69) 99386-8060","wa":"5569993868060"},{"nome":"Priscilla Clit Isnta","fone":"(69) 99315-8274","wa":"5569993158274"},{"nome":"Professora Vitangela","fone":"(69) 99972-4227","wa":"5569999724227"},{"nome":"Psicologa Comportamen","fone":"(69) 98102-5437","wa":"5569981025437"},{"nome":"Psicologa Elisangela","fone":"(69) 99269-6539","wa":"5569992696539"},{"nome":"Psicologa Lorena","fone":"(69) 98104-4487","wa":"5569981044487"},{"nome":"Psicologia Soma","fone":"(69) 99303-5463","wa":"5569993035463"},{"nome":"Queila Bemol","fone":"(69) 99264-4287","wa":"5569992644287"},{"nome":"Quelle gomes Clit Insta","fone":"(69) 99295-5877","wa":"5569992955877"},{"nome":"Radiestesia","fone":"(41) 99583-8212","wa":"5541995838212"},{"nome":"Rafaela Almeida Insta","fone":"(69) 99238-5995","wa":"5569992385995"},{"nome":"Rafaela Lima","fone":"(69) 99278-5220","wa":"5569992785220"},{"nome":"Rafaela Melo Clit","fone":"(69) 99257-8776","wa":"5569992578776"},{"nome":"Raissa","fone":"(69) 99231-1540","wa":"5569992311540"},{"nome":"Raissa Oliveira Clt","fone":"(69) 99241-3232","wa":"5569992413232"},{"nome":"Raissa Prima","fone":"(69) 9382-7090","wa":"556993827090"},{"nome":"Rama","fone":"(69) 99391-2819","wa":"5569993912819"},{"nome":"Raquel Cavalcante","fone":"(69) 99313-7178","wa":"5569993137178"},{"nome":"Raquel Clit","fone":"(69) 99216-9811","wa":"5569992169811"},{"nome":"Raquel Da Clt","fone":"(69) 99252-3327","wa":"5569992523327"},{"nome":"Rayra","fone":"(69) 99939-4773","wa":"5569999394773"},{"nome":"Rebeca Face","fone":"(69) 9362-3154","wa":"556993623154"},{"nome":"Rebeca Nascimento Insta","fone":"(69) 99334-8549","wa":"5569993348549"},{"nome":"Rebeca SI","fone":"(69) 99234-8904","wa":"5569992348904"},{"nome":"Rebeca Sl","fone":"(69) 9958-2800","wa":"556999582800"},{"nome":"Rebecca Messi Insta","fone":"(65) 99347-0025","wa":"5565993470025"},{"nome":"Rebeka","fone":"(69) 99609-7507","wa":"5569996097507"},{"nome":"Rebeka Sena Camarim","fone":"(69) 99903-1560","wa":"5569999031560"},{"nome":"Regina Cit Inta","fone":"(69) 99929-3414","wa":"5569999293414"},{"nome":"Regina Tahynara","fone":"(69) 99317-6873","wa":"5569993176873"},{"nome":"Rejane","fone":"(69) 99293-6361","wa":"5569992936361"},{"nome":"REMA TV","fone":"(69) 99605-5151","wa":"5569996055151"},{"nome":"Renaraa","fone":"(69) 99372-7456","wa":"5569993727456"},{"nome":"Renata","fone":"(69) 99338-7751","wa":"5569993387751"},{"nome":"Renata A Psicologa","fone":"(69) 99919-3552","wa":"5569999193552"},{"nome":"Renata Bronze","fone":"(69) 99305-5464","wa":"5569993055464"},{"nome":"Renata Btonze","fone":"(69) 99370-8385","wa":"5569993708385"},{"nome":"Renata Cavalcante","fone":"(69) 99987-1884","wa":"5569999871884"},{"nome":"Rita","fone":"(69) 99232-0044","wa":"5569992320044"},{"nome":"roberta Mello","fone":"(69) 99217-2329","wa":"5569992172329"},{"nome":"Roberta Viana","fone":"(69) 99940-7255","wa":"5569999407255"},{"nome":"Rocha Amiga Irene","fone":"(69) 99321-4857","wa":"5569993214857"},{"nome":"ROGERIA","fone":"(92) 98490-2444","wa":"5592984902444"},{"nome":"Rosa Manipulacao","fone":"(69) 99325-6742","wa":"5569993256742"},{"nome":"Rosa Thiago","fone":"(69) 98149-9387","wa":"5569981499387"},{"nome":"Rosana Lolita","fone":"(69) 99257-1644","wa":"5569992571644"},{"nome":"Rosana Pct","fone":"(69) 99258-8779","wa":"5569992588779"},{"nome":"Rosana Rodrigues Insta","fone":"(69) 9249-6358","wa":"556992496358"},{"nome":"Rosangela","fone":"(69) 99387-5943","wa":"5569993875943"},{"nome":"Rosangela Clit Vanessa","fone":"(69) 98447-8373","wa":"5569984478373"},{"nome":"Rose","fone":"(69) 99243-9162","wa":"5569992439162"},{"nome":"Rose Calarim","fone":"(69) 99344-5026","wa":"5569993445026"},{"nome":"Rose Cit Pos Insta 3","fone":"(69) 99358-7229","wa":"5569993587229"},{"nome":"Rose Micro","fone":"(69) 99210-8017","wa":"5569992108017"},{"nome":"Rose Pagiente Bumbum","fone":"(69) 99345-2114","wa":"5569993452114"},{"nome":"Rosiane Clit Andressa","fone":"(69) 99360-1846","wa":"5569993601846"},{"nome":"Rosilene Silva","fone":"(69) 99203-4121","wa":"5569992034121"},{"nome":"Sabrina","fone":"(69) 99966-0415","wa":"5569999660415"},{"nome":"Sabrina Bianca Instaa","fone":"(69) 99249-4633","wa":"5569992494633"},{"nome":"Sabrina Clt","fone":"(69) 99232-2374","wa":"5569992322374"},{"nome":"Sabrina Flores Clit Limp","fone":"(69) 99327-2238","wa":"5569993272238"},{"nome":"Sabrina Flores Insta","fone":"(69) 9957-1867","wa":"556999571867"},{"nome":"Sabrina franga vieira Clt","fone":"(69) 99317-9035","wa":"5569993179035"},{"nome":"Sabrina G Clt Tieli","fone":"(69) 99321-4621","wa":"5569993214621"},{"nome":"Sabrina Michele","fone":"99292-3061","wa":"992923061"},{"nome":"Samana","fone":"(69) 98453-3285","wa":"5569984533285"},{"nome":"Samana Pvh","fone":"(69) 9977-1180","wa":"556999771180"},{"nome":"Samara Ex","fone":"(69) 99297-3630","wa":"5569992973630"},{"nome":"Samara Souza Pessoal","fone":"(69) 99390-5269","wa":"5569993905269"},{"nome":"Samela","fone":"99353-6843","wa":"993536843"},{"nome":"Samia Regina","fone":"(69) 98497-0670","wa":"5569984970670"},{"nome":"Samira","fone":"(69) 99328-5596","wa":"5569993285596"},{"nome":"Samira","fone":"(69) 99319-6554","wa":"5569993196554"},{"nome":"Sandra","fone":"99341-0477","wa":"993410477"},{"nome":"Sandra Bem Me Quero","fone":"(69) 99324-0790","wa":"5569993240790"},{"nome":"Sandra Bresolin Clit Sha","fone":"(69) 99259-4507","wa":"5569992594507"},{"nome":"Sandra Catomante","fone":"98115-0172","wa":"981150172"},{"nome":"Sandra Filha Carmen","fone":"(69) 99254-7924","wa":"5569992547924"},{"nome":"Sandra Mara","fone":"(69) 99947-7484","wa":"5569999477484"},{"nome":"Sandra Shantal Ferreira","fone":"(44) 99911-2612","wa":"5544999112612"},{"nome":"Sandra Tia","fone":"(69) 9258-9873","wa":"556992589873"},{"nome":"Santa Cruz lone Clit Dre","fone":"(69) 99903-2326","wa":"5569999032326"},{"nome":"Sapa","fone":"99277-6080","wa":"992776080"},{"nome":"Sara","fone":"(69) 9371-4608","wa":"556993714608"},{"nome":"Sara Axe","fone":"(11) 94472-7948","wa":"5511944727948"},{"nome":"Sara cabeleireira Cit Insta a qicjonar","fone":"(69) 99381-6740","wa":"5569993816740"},{"nome":"Sara Clt","fone":"(69) 99293-1614","wa":"5569992931614"},{"nome":"Sara espelho","fone":"(69) 99300-5233","wa":"5569993005233"},{"nome":"Sara Gomes Clit Inta B","fone":"(69) 99931-0450","wa":"5569999310450"},{"nome":"Sara Villar Cit Pele","fone":"(69) 99278-0017","wa":"5569992780017"},{"nome":"Seguranca","fone":"(69) 99320-6993","wa":"5569993206993"},{"nome":"Selda","fone":"(69) 99224-1067","wa":"5569992241067"},{"nome":"Selma Camarim","fone":"(69) 98141-6548","wa":"5569981416548"},{"nome":"Serasa 2","fone":"(11) 3003-6300","wa":"551130036300"},{"nome":"Sexta","fone":"98789-5669","wa":"987895669"},{"nome":"Sheila","fone":"(69) 99215-7001","wa":"5569992157001"},{"nome":"Sheila Camarim","fone":"(69) 99286-1195","wa":"5569992861195"},{"nome":"Sheila Cit","fone":"(69) 99278-5725","wa":"5569992785725"},{"nome":"Sheila Costa Smille","fone":"(69) 99321-7307","wa":"5569993217307"},{"nome":"Sheila Noele S. Moreira","fone":"(69) 98468-5006","wa":"5569984685006"},{"nome":"Sheilinha Clit Insta","fone":"(69) 99330-1011","wa":"5569993301011"},{"nome":"Sica Dr Walter","fone":"(69) 99981-9648","wa":"5569999819648"},{"nome":"Silvana Camarim","fone":"9956-0202","wa":"99560202"},{"nome":"Simone","fone":"(69) 98144-6448","wa":"5569981446448"},{"nome":"Simone","fone":"(69) 99960-2017","wa":"5569999602017"},{"nome":"Simone Matias","fone":"(69) 99297-2781","wa":"5569992972781"},{"nome":"Simone Paciente Santana","fone":"(69) 99243-1812","wa":"5569992431812"},{"nome":"Sirley Cit","fone":"(69) 99251-5395","wa":"5569992515395"},{"nome":"sofia lapuch Insta","fone":"(69) 99948-6870","wa":"5569999486870"},{"nome":"Sogra Tiele","fone":"(69) 99261-3525","wa":"5569992613525"},{"nome":"Sonia Cit","fone":"(69) 99237-7227","wa":"5569992377227"},{"nome":"Soraia","fone":"(69) 99276-8249","wa":"5569992768249"},{"nome":"Soraia Nees Insta","fone":"(69) 99315-1064","wa":"5569993151064"},{"nome":"Soraia Pereira Insta","fone":"(69) 99358-7309","wa":"5569993587309"},{"nome":"Soraya Nogueira","fone":"(92) 98182-1044","wa":"5592981821044"},{"nome":"Stefani Jhonson","fone":"(69) 99285-4345","wa":"5569992854345"},{"nome":"Stefanie Insta","fone":"(69) 99607-7393","wa":"5569996077393"},{"nome":"Stefany Figueira Clit Insta","fone":"(96) 99169-5088","wa":"5596991695088"},{"nome":"Stefany Loira","fone":"(69) 9228-2494","wa":"556992282494"},{"nome":"Stefany Pires","fone":"(69) 98125-7591","wa":"5569981257591"},{"nome":"Stefany SI","fone":"(69) 9399-9457","wa":"556993999457"},{"nome":"Sthefany","fone":"(43) 99647-1417","wa":"5543996471417"},{"nome":"Suelen Marques","fone":"(69) 99989-2030","wa":"5569999892030"},{"nome":"Sueli","fone":"(69) 9284-0676","wa":"556992840676"},{"nome":"Sueli Da Gama","fone":"(69) 99265-6678","wa":"5569992656678"},{"nome":"Sueli Nildo","fone":"(69) 8104-4616","wa":"556981044616"},{"nome":"Suellen","fone":"(69) 99210-3886","wa":"5569992103886"},{"nome":"Suely Clit Isnta","fone":"(27) 99730-2968","wa":"5527997302968"},{"nome":"Sulamita Macedo Clit In","fone":"(69) 98107-4197","wa":"5569981074197"},{"nome":"Susana Paciente Pos Li","fone":"(69) 99959-1190","wa":"5569999591190"},{"nome":"Suzane Casa Grande Clt","fone":"(45) 99122-1347","wa":"5545991221347"},{"nome":"Tacaca Areal","fone":"99314-6760","wa":"993146760"},{"nome":"Taisa","fone":"(69) 99237-3119","wa":"5569992373119"},{"nome":"Talita Pereira","fone":"(69) 99278-8418","wa":"5569992788418"},{"nome":"Talyssa Moura Clit Intq","fone":"(69) 99366-5473","wa":"5569993665473"},{"nome":"Tamires Amiga","fone":"(69) 99397-1979","wa":"5569993971979"},{"nome":"Tania","fone":"(69) 99376-7024","wa":"5569993767024"},{"nome":"Tania","fone":"(69) 99202-1252","wa":"5569992021252"},{"nome":"Tapecaria","fone":"(69) 99322-3887","wa":"5569993223887"},{"nome":"Tapecaria","fone":"(69) 99238-3204","wa":"5569992383204"},{"nome":"Tarologa","fone":"(21) 99434-1932","wa":"5521994341932"},{"nome":"tata Cit Insta","fone":"(69) 99395-7033","wa":"5569993957033"},{"nome":"Tati Cunha Camarim","fone":"(69) 9604-8421","wa":"556996048421"},{"nome":"tati Mendes Cafe Helena","fone":"(69) 98108-7069","wa":"5569981087069"},{"nome":"Tatiane Clt Insta","fone":"(69) 99325-0781","wa":"5569993250781"},{"nome":"Tatiane Clt Noticias","fone":"(69) 99250-2568","wa":"5569992502568"},{"nome":"Tatiane Membes Camarim","fone":"(69) 99287-9349","wa":"5569992879349"},{"nome":"Taty Rocha Cit Insta","fone":"(69) 99248-2175","wa":"5569992482175"},{"nome":"Tayane Clit Insta","fone":"(69) 99259-9148","wa":"5569992599148"},{"nome":"Tayna Insta","fone":"(69) 99236-8585","wa":"5569992368585"},{"nome":"Tebeca Cit","fone":"(69) 99237-5822","wa":"5569992375822"},{"nome":"Teixeira Policial","fone":"(69) 99279-3491","wa":"5569992793491"},{"nome":"Teresa Cristina Mae Da","fone":"(69) 99909-1153","wa":"5569999091153"},{"nome":"Tereza Cristina Pos Op Clt","fone":"(69) 99231-1241","wa":"5569992311241"},{"nome":"Tereza Insta","fone":"(69) 99202-8276","wa":"5569992028276"},{"nome":"Terezinha","fone":"(69) 99981-2876","wa":"5569999812876"},{"nome":"TETRACALOURA Instagr","fone":"(69) 99288-4249","wa":"5569992884249"},{"nome":"Thaelita Cit Tiele","fone":"(69) 99222-5125","wa":"5569992225125"},{"nome":"Thaina Vasconvelos Insta","fone":"(69) 99373-7765","wa":"5569993737765"},{"nome":"Thainara Wigand Modela ‘ai","fone":"(69) 98406-3501","wa":"5569984063501"},{"nome":"Thais Corréa","fone":"(69) 99931-0127","wa":"5569999310127"},{"nome":"Thais Jesus","fone":"(69) 99333-9229","wa":"5569993339229"},{"nome":"Thais Lins Clit Insta Ww","fone":"(69) 99298-6398","wa":"5569992986398"},{"nome":"Thais Lins Insta","fone":"(69) 9339-9954","wa":"556993399954"},{"nome":"Thais Relon","fone":"(19) 99707-7678","wa":"5519997077678"},{"nome":"Thaisa <3","fone":"(69) 99260-8081","wa":"5569992608081"},{"nome":"Thaisa Mendes Tatiana","fone":"(69) 99350-4612","wa":"5569993504612"},{"nome":"Thayna","fone":"99347-7426","wa":"993477426"},{"nome":"Thayna Biajo","fone":"(69) 9343-5885","wa":"556993435885"},{"nome":"Thayna Lolita","fone":"(69) 99254-6424","wa":"5569992546424"},{"nome":"Thaynara 01","fone":"(69) 98448-7256","wa":"5569984487256"},{"nome":"Thaynara Cit Andomen","fone":"(69) 99236-8256","wa":"5569992368256"},{"nome":"Thayza","fone":"(69) 99325-1768","wa":"5569993251768"},{"nome":"Tininha Soares Gleiti","fone":"(69) 99387-9952","wa":"5569993879952"},{"nome":"Touca","fone":"(69) 99229-0698","wa":"5569992290698"},{"nome":"Touca Cetim","fone":"(69) 99601-9238","wa":"5569996019238"},{"nome":"Transportadora","fone":"(11) 2188-9000","wa":"551121889000"},{"nome":"uciana","fone":"(69) 99287-5603","wa":"5569992875603"},{"nome":"Valda","fone":"(69) 99343-7272","wa":"5569993437272"},{"nome":"Valda","fone":"(69) 99943-7272","wa":"5569999437272"},{"nome":"Valda","fone":"(69) 99961-2348","wa":"5569999612348"},{"nome":"Valdinaira Evarista","fone":"(69) 99274-6785","wa":"5569992746785"},{"nome":"Valeria Radio","fone":"(69) 99333-9434","wa":"5569993339434"},{"nome":"Valeria SI","fone":"(69) 9301-6896","wa":"556993016896"},{"nome":"Valeria SI","fone":"(69) 7400-8189","wa":"556974008189"},{"nome":"Valeria SI","fone":"(69) 8413-3164","wa":"556984133164"},{"nome":"Valquiria Clit","fone":"(69) 99361-7097","wa":"5569993617097"},{"nome":"Valéria Camarim","fone":"(69) 99281-9988","wa":"5569992819988"},{"nome":"Valéria Lang","fone":"(69) 99331-2409","wa":"5569993312409"},{"nome":"Valéria SI","fone":"(69) 9993-9372","wa":"556999939372"},{"nome":"Vanessa","fone":"(69) 98415-0909","wa":"5569984150909"},{"nome":"Vanessa Andrade Insta","fone":"(69) 99310-3286","wa":"5569993103286"},{"nome":"Vanessa Araujo Clit Insta","fone":"(69) 99316-2245","wa":"5569993162245"},{"nome":"Vanessa Barros Camarim","fone":"(69) 9264-4782","wa":"556992644782"},{"nome":"Vanessa Cassiano","fone":"(69) 99303-7841","wa":"5569993037841"},{"nome":"Vanessa Consultora Vivo = agicjonar","fone":"(69) 99904-2698","wa":"5569999042698"},{"nome":"Vanessa Fernandes Sha","fone":"(69) 99317-8771","wa":"5569993178771"},{"nome":"Vanessa Irma Valeria Ca","fone":"(69) 9255-2256","wa":"556992552256"},{"nome":"Vanessa Pe","fone":"(69) 99973-2568","wa":"5569999732568"},{"nome":"Vanessa Pereira Farias","fone":"(69) 99255-3913","wa":"5569992553913"},{"nome":"Vanessa Silveira","fone":"(69) 99217-0220","wa":"5569992170220"},{"nome":"Vanessa Vivo","fone":"9904-0628","wa":"99040628"},{"nome":"Vania Cit 4","fone":"(69) 99229-0657","wa":"5569992290657"},{"nome":"Vania Clit Insta","fone":"(69) 99203-4505","wa":"5569992034505"},{"nome":"Varina Striort","fone":"(69) 99322-8690","wa":"5569993228690"},{"nome":"Vera Lucia","fone":"(69) 99215-0509","wa":"5569992150509"},{"nome":"Vera Maria","fone":"(69) 99373-9686","wa":"5569993739686"},{"nome":"Vera Maria","fone":"(69) 99223-3004","wa":"5569992233004"},{"nome":"Veridiana Pereira","fone":"(69) 9335-8563","wa":"556993358563"},{"nome":"Veronica Moreira Clt Isnta","fone":"(69) 99258-1433","wa":"5569992581433"},{"nome":"Victoria Zanesco","fone":"(69) 99354-6765","wa":"5569993546765"},{"nome":"Vida Bella Estética","fone":"99394-5128","wa":"993945128"},{"nome":"Viroria Geladeira","fone":"(69) 99340-4964","wa":"5569993404964"},{"nome":"Vitoria","fone":"99316-7104","wa":"993167104"},{"nome":"Vitoria Dutra Clt","fone":"(69) 99273-0578","wa":"5569992730578"},{"nome":"Vitoria Gabriele Clt","fone":"(69) 99373-9609","wa":"5569993739609"},{"nome":"Vitoria Jeovana","fone":"(69) 99269-8261","wa":"5569992698261"},{"nome":"Vitoria Morais","fone":"(69) 99224-6066","wa":"5569992246066"},{"nome":"Vitoria Pessoa","fone":"(68) 99229-5343","wa":"5568992295343"},{"nome":"Vitoria Pessoa","fone":"(68) 99222-6417","wa":"5568992226417"},{"nome":"Vivi","fone":"(69) 99346-8080","wa":"5569993468080"},{"nome":"Vivi Amorim Insta","fone":"(69) 99270-7562","wa":"5569992707562"},{"nome":"Vivi Bertolini","fone":"(69) 99916-2016","wa":"5569999162016"},{"nome":"Viviane Ruiva","fone":"(69) 99262-4254","wa":"5569992624254"},{"nome":"Wanda SI","fone":"(69) 99270-6011","wa":"5569992706011"},{"nome":"Wanessa Morais Clt Inst","fone":"(69) 99235-4192","wa":"5569992354192"},{"nome":"Wanessa Silveira","fone":"(69) 99341-4949","wa":"5569993414949"},{"nome":"Wanilda","fone":"(69) 98447-2717","wa":"5569984472717"},{"nome":"Waylla Medeiros- Gloss","fone":"(48) 99159-2292","wa":"5548991592292"},{"nome":"Zilda SI","fone":"(69) 98154-2824","wa":"5569981542824"},{"nome":"Zilda Tieli","fone":"(69) 99249-7614","wa":"5569992497614"},{"nome":"Zilma Comida","fone":"(69) 99366-1782","wa":"5569993661782"}];
+const STORAGE_KEY = "damasceno_status_v1";
+const MSG_KEY = "damasceno_msg_v2";
+
+let status = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+let filterMode = "todos";
+let searchQuery = "";
+
+const $list = document.getElementById("lista");
+const $search = document.getElementById("search");
+const $msg = document.getElementById("msgTpl");
+const $tabs = document.querySelectorAll(".filter-tab");
+
+const DEFAULT_MSG = "{nome}, oi, maravilhosa!\nMe especializei em estética íntima.\nMeu objetivo é ajudar a eliminar aquele incômodo com escurecimento, flacidez e aspecto envelhecido que adquirimos com o tempo.\nPosso agendar uma avaliação para você?";
+$msg.value = localStorage.getItem(MSG_KEY) || DEFAULT_MSG;
+if (!localStorage.getItem(MSG_KEY)) localStorage.setItem(MSG_KEY, DEFAULT_MSG);
+$msg.addEventListener("input", () => {
+  localStorage.setItem(MSG_KEY, $msg.value);
+});
+
+function primeiroNome(nome) {
+  let s = nome.replace(/^[^A-Za-zÀ-ÿ]+/, "").trim();
+  let parts = s.split(/\s+/);
+  if (parts.length === 0) return nome;
+  if (parts[0].length <= 2 && parts.length > 1 && parts[1].length >= 3) {
+    return parts[1];
+  }
+  let p = parts[0];
+  return p.charAt(0).toUpperCase() + p.slice(1).toLowerCase();
+}
+
+function waLink(contato) {
+  const nome = primeiroNome(contato.nome);
+  let msg = $msg.value || "";
+  msg = msg.split("{nome}").join(nome);
+  const enc = encodeURIComponent(msg);
+  return "https://wa.me/" + contato.wa + (enc ? "?text=" + enc : "");
+}
+
+function render() {
+  const q = searchQuery.toLowerCase();
+  const items = CONTATOS.filter(c => {
+    const st = status[c.wa] || "pendente";
+    if (filterMode !== "todos" && st !== filterMode) return false;
+    if (!q) return true;
+    return c.nome.toLowerCase().includes(q) || c.fone.toLowerCase().includes(q);
+  });
+
+  let total = CONTATOS.length, ok = 0, no = 0;
+  for (const c of CONTATOS) {
+    const st = status[c.wa];
+    if (st === "agendou") ok++;
+    else if (st === "nao") no++;
+  }
+  document.getElementById("stTotal").textContent = total;
+  document.getElementById("stOk").textContent = ok;
+  document.getElementById("stNo").textContent = no;
+  document.getElementById("stPend").textContent = total - ok - no;
+
+  if (items.length === 0) {
+    $list.innerHTML = '<div class="empty"><h3>Nenhum contato</h3><p>Tente outro filtro ou termo de busca.</p></div>';
+    return;
+  }
+
+  const frag = document.createDocumentFragment();
+  for (const c of items) {
+    const st = status[c.wa] || "pendente";
+    const card = document.createElement("div");
+    card.className = "card" + (st === "agendou" ? " agendou" : st === "nao" ? " nao" : "");
+    const badge = st === "agendou"
+      ? '<span class="card-badge badge-agendou">Agendou</span>'
+      : st === "nao"
+        ? '<span class="card-badge badge-nao">Nao agendou</span>'
+        : "";
+    card.innerHTML =
+      '<div class="card-info">' +
+        '<div class="card-name">' + escapeHtml(c.nome) + badge + '</div>' +
+        '<div class="card-phone">' + escapeHtml(c.fone) + '</div>' +
+      '</div>' +
+      '<div class="card-actions">' +
+        '<a class="btn btn-wa" href="' + waLink(c) + '" target="_blank" rel="noopener">' +
+          '☎️ WhatsApp</a>' +
+        '<button class="btn btn-ok ' + (st === "agendou" ? "active" : "") + '" data-wa="' + c.wa + '" data-action="agendou">' +
+          '✓ Agendou</button>' +
+        '<button class="btn btn-no ' + (st === "nao" ? "active" : "") + '" data-wa="' + c.wa + '" data-action="nao">' +
+          '✗ Nao agendou</button>' +
+      '</div>';
+    frag.appendChild(card);
+  }
+  $list.innerHTML = "";
+  $list.appendChild(frag);
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, m => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[m]));
+}
+
+$list.addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-action]");
+  if (!btn) return;
+  const wa = btn.dataset.wa;
+  const action = btn.dataset.action;
+  if (status[wa] === action) delete status[wa];
+  else status[wa] = action;
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(status));
+  render();
+});
+
+$search.addEventListener("input", (e) => {
+  searchQuery = e.target.value;
+  render();
+});
+
+$tabs.forEach(t => t.addEventListener("click", () => {
+  $tabs.forEach(x => x.classList.remove("active"));
+  t.classList.add("active");
+  filterMode = t.dataset.filter;
+  render();
+}));
+
+function resetAll() {
+  if (!confirm("Tem certeza que quer limpar todos os status de agendamento?")) return;
+  status = {};
+  localStorage.setItem(STORAGE_KEY, "{}");
+  render();
+}
+
+render();
+</script>
+</body>
+</html>
